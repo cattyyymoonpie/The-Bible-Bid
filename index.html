@@ -241,6 +241,18 @@ label {
   margin: 10px;
 }
 
+.round-scoreboard {
+  margin: 25px 0 35px;
+}
+
+.round-scoreboard .score {
+  padding: 20px;
+}
+
+.round-scoreboard .score-number {
+  font-size: 34px;
+}
+
 .hidden {
   display: none !important;
 }
@@ -369,11 +381,41 @@ label {
 <section id="categoryScreen" class="screen">
   <div class="container">
 
+    <!-- LIVE SCOREBOARD -->
+    <div class="scoreboard round-scoreboard">
+
+      <div class="score blue">
+        <div class="score-name" id="categoryBlueName">
+          BLUE TEAM
+        </div>
+
+        <div class="score-number" id="categoryBlueScore">
+          100
+        </div>
+
+        COINS
+      </div>
+
+      <div class="score red">
+        <div class="score-name" id="categoryRedName">
+          RED TEAM
+        </div>
+
+        <div class="score-number" id="categoryRedScore">
+          100
+        </div>
+
+        COINS
+      </div>
+
+    </div>
+
+
     <div class="card">
 
       <div style="font-size:55px;">📖</div>
 
-      <div class="category">
+      <div class="category" id="roundLabel">
         ROUND 1
       </div>
 
@@ -402,14 +444,26 @@ label {
     <div class="scoreboard">
 
       <div class="score blue">
-        <div class="score-name" id="blueDisplay">BLUE TEAM</div>
-        <div class="score-number" id="blueScore">100</div>
+        <div class="score-name" id="blueDisplay">
+          BLUE TEAM
+        </div>
+
+        <div class="score-number" id="blueScore">
+          100
+        </div>
+
         COINS
       </div>
 
       <div class="score red">
-        <div class="score-name" id="redDisplay">RED TEAM</div>
-        <div class="score-number" id="redScore">100</div>
+        <div class="score-name" id="redDisplay">
+          RED TEAM
+        </div>
+
+        <div class="score-number" id="redScore">
+          100
+        </div>
+
         COINS
       </div>
 
@@ -458,13 +512,23 @@ label {
     <div class="scoreboard">
 
       <div class="score blue">
-        <div class="score-name" id="qBlueName">BLUE</div>
-        <div class="score-number" id="qBlueScore">100</div>
+        <div class="score-name" id="qBlueName">
+          BLUE
+        </div>
+
+        <div class="score-number" id="qBlueScore">
+          100
+        </div>
       </div>
 
       <div class="score red">
-        <div class="score-name" id="qRedName">RED</div>
-        <div class="score-number" id="qRedScore">100</div>
+        <div class="score-name" id="qRedName">
+          RED
+        </div>
+
+        <div class="score-number" id="qRedScore">
+          100
+        </div>
       </div>
 
     </div>
@@ -640,7 +704,28 @@ function beginGame() {
   document.getElementById("redDisplay").textContent =
     redName;
 
+  updateCategoryScoreboard();
+
   show("categoryScreen");
+}
+
+
+function updateCategoryScoreboard() {
+
+  document.getElementById("categoryBlueName")
+    .textContent = blueName;
+
+  document.getElementById("categoryRedName")
+    .textContent = redName;
+
+  document.getElementById("categoryBlueScore")
+    .textContent = blueScore;
+
+  document.getElementById("categoryRedScore")
+    .textContent = redScore;
+
+  document.getElementById("roundLabel")
+    .textContent = "ROUND " + roundNumber;
 }
 
 
@@ -886,9 +971,7 @@ function nextRound() {
 
   roundNumber++;
 
-  document.querySelector("#categoryScreen .category")
-    .textContent =
-    "ROUND " + roundNumber;
+  updateCategoryScoreboard();
 
   show("categoryScreen");
 }
