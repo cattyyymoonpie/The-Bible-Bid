@@ -61,7 +61,7 @@ h1, h2, h3 {
 }
 
 .card {
-  background: rgba(10,22,48,.92);
+  background: rgba(10,22,48,.94);
   border: 1px solid rgba(229,189,54,.35);
   border-radius: 18px;
   padding: 40px;
@@ -71,6 +71,11 @@ h1, h2, h3 {
 button {
   font-family: 'Poppins', sans-serif;
   cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
 }
 
 .gold-btn {
@@ -216,6 +221,35 @@ label {
   font-weight: 600;
 }
 
+.timer-label {
+  color: #aeb8d0;
+  letter-spacing: 3px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.timer {
+  font-family: 'Cinzel', serif;
+  font-size: 72px;
+  color: #e5bd36;
+  font-weight: 700;
+  line-height: 1;
+  margin: 10px 0 20px;
+}
+
+.steal-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(38px,6vw,60px);
+  color: #e5bd36;
+  margin: 10px 0 20px;
+}
+
+.steal-price {
+  font-family: 'Cinzel', serif;
+  font-size: 48px;
+  margin: 15px;
+}
+
 .result-title {
   font-family: 'Cinzel', serif;
   font-size: clamp(40px,6vw,65px);
@@ -245,14 +279,6 @@ label {
   margin: 25px 0 35px;
 }
 
-.round-scoreboard .score {
-  padding: 20px;
-}
-
-.round-scoreboard .score-number {
-  font-size: 34px;
-}
-
 .hidden {
   display: none !important;
 }
@@ -277,8 +303,6 @@ label {
 <section id="home" class="screen active">
   <div class="container">
 
-    <div style="font-size:65px;">📖</div>
-
     <h1 class="title">THE BIBLE BID</h1>
 
     <p class="subtitle">
@@ -286,7 +310,7 @@ label {
     </p>
 
     <button class="gold-btn" onclick="show('setup')">
-      ▶ START GAME
+      START GAME
     </button>
 
     <button class="outline-btn" onclick="show('rules')">
@@ -307,27 +331,46 @@ label {
       </h2>
 
       <p style="line-height:1.9;color:#d5dbea;">
+
         Each team begins with <strong>100 coins</strong>.<br><br>
 
-        A Bible category appears.<br><br>
+        Bidding is done <strong>BY TEAM</strong>.<br><br>
 
-        Teams take turns bidding in increments of
+        Teams take turns raising the bid by
         <strong>10 coins</strong>.<br><br>
 
         A team may <strong>RAISE</strong> or <strong>PASS</strong>.<br><br>
 
-        The highest bidder earns the chance to answer.<br><br>
+        The highest bidder wins the opportunity to answer.<br><br>
 
-        A correct answer earns the value of the bid.<br><br>
+        The winning team sends <strong>ONE REPRESENTATIVE</strong>
+        to answer.<br><br>
 
-        An incorrect answer loses the value of the bid.<br><br>
+        The representative has
+        <strong>15 seconds</strong> to answer.<br><br>
 
-        Multiple Choice may be purchased for
-        <strong>20 coins</strong>.
+        The representative may answer directly,
+        buy <strong>MULTIPLE CHOICE for 20 coins</strong>,
+        or <strong>CALL A FRIEND for 30 coins</strong>.<br><br>
+
+        If the answer is wrong or time expires,
+        the other team gets a chance to
+        <strong>STEAL</strong>.<br><br>
+
+        The steal price is the winning bid
+        <strong>minus 5 coins</strong>.<br><br>
+
+        The stealing team has
+        <strong>10 seconds</strong> to decide and answer.<br><br>
+
+        A successful steal earns the steal price.
+        A failed steal loses the steal price.<br><br>
+
+        If the other team passes, the correct answer is revealed.
       </p>
 
       <button class="outline-btn" onclick="show('home')">
-        ← BACK
+        BACK
       </button>
 
     </div>
@@ -347,7 +390,7 @@ label {
       <div class="team-grid">
 
         <div class="team">
-          <h3>🔵 BLUE TEAM</h3>
+          <h3>BLUE TEAM</h3>
 
           <label>TEAM NAME</label>
           <input id="blueName" placeholder="Enter team name">
@@ -357,7 +400,7 @@ label {
         </div>
 
         <div class="team">
-          <h3>🔴 RED TEAM</h3>
+          <h3>RED TEAM</h3>
 
           <label>TEAM NAME</label>
           <input id="redName" placeholder="Enter team name">
@@ -369,7 +412,7 @@ label {
       </div>
 
       <button class="gold-btn" onclick="beginGame()">
-        CONTINUE →
+        CONTINUE
       </button>
 
     </div>
@@ -381,7 +424,6 @@ label {
 <section id="categoryScreen" class="screen">
   <div class="container">
 
-    <!-- LIVE SCOREBOARD -->
     <div class="scoreboard round-scoreboard">
 
       <div class="score blue">
@@ -410,10 +452,7 @@ label {
 
     </div>
 
-
     <div class="card">
-
-      <div style="font-size:55px;">📖</div>
 
       <div class="category" id="roundLabel">
         ROUND 1
@@ -428,7 +467,7 @@ label {
       </p>
 
       <button class="gold-btn" onclick="startBidding()">
-        START BIDDING →
+        START BIDDING
       </button>
 
     </div>
@@ -476,7 +515,7 @@ label {
       </div>
 
       <div class="turn" id="turnText">
-        🔵 BLUE TEAM — MAKE YOUR BID
+        BLUE TEAM — MAKE YOUR BID
       </div>
 
       <div class="bid-number" id="currentBid">
@@ -487,12 +526,12 @@ label {
 
       <div>
 
-        <button class="gold-btn" onclick="raiseBid()">
-          ⬆ RAISE
+        <button class="gold-btn" id="raiseButton" onclick="raiseBid()">
+          RAISE
         </button>
 
         <button class="outline-btn" onclick="passBid()">
-          ✋ PASS
+          PASS
         </button>
 
       </div>
@@ -541,28 +580,38 @@ label {
 
       <p id="winnerText" class="message"></p>
 
+      <div class="timer-label">
+        TIME REMAINING
+      </div>
+
+      <div class="timer" id="normalTimer">
+        15
+      </div>
+
       <div class="question">
         Who built the ark according to God's command?
       </div>
 
       <div id="normalAnswer">
 
-        <p style="color:#aeb8d0;">
-          The representative may answer now.
-        </p>
-
         <button class="gold-btn" onclick="showChoices()">
-          🪙 BUY MULTIPLE CHOICE
+          MULTIPLE CHOICE
           <br>
           <small>20 COINS</small>
         </button>
 
-        <button class="gold-btn" onclick="correctAnswer()">
-          ✓ CORRECT
+        <button class="gold-btn" onclick="callFriend()">
+          CALL A FRIEND
+          <br>
+          <small>30 COINS</small>
+        </button>
+
+        <button class="outline-btn" onclick="correctAnswer()">
+          ANSWER CORRECTLY
         </button>
 
         <button class="outline-btn" onclick="wrongAnswer()">
-          ✗ WRONG
+          ANSWER INCORRECTLY
         </button>
 
       </div>
@@ -602,15 +651,179 @@ label {
 </section>
 
 
+<!-- CALL A FRIEND -->
+<section id="friendScreen" class="screen">
+  <div class="container">
+
+    <div class="card">
+
+      <div class="category">
+        CALL A FRIEND
+      </div>
+
+      <h2 class="gold" style="font-size:45px;">
+        30 COINS
+      </h2>
+
+      <p style="margin:25px;color:#c8cede;">
+        The representative may now consult one teammate.
+      </p>
+
+      <p style="color:#aeb8d0;margin-bottom:25px;">
+        The 15-second question timer continues.
+      </p>
+
+      <button class="gold-btn" onclick="returnFromFriend()">
+        RETURN TO QUESTION
+      </button>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- STEAL -->
+<section id="stealScreen" class="screen">
+  <div class="container">
+
+    <div class="scoreboard">
+
+      <div class="score blue">
+        <div class="score-name" id="stealBlueName">
+          BLUE
+        </div>
+
+        <div class="score-number" id="stealBlueScore">
+          100
+        </div>
+      </div>
+
+      <div class="score red">
+        <div class="score-name" id="stealRedName">
+          RED
+        </div>
+
+        <div class="score-number" id="stealRedScore">
+          100
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <div class="category">
+        STEAL OPPORTUNITY
+      </div>
+
+      <h2 class="steal-title">
+        STEAL
+      </h2>
+
+      <p id="stealTeamText" class="message">
+        RED TEAM
+      </p>
+
+      <div class="timer-label">
+        TIME REMAINING
+      </div>
+
+      <div class="timer" id="stealTimer">
+        10
+      </div>
+
+      <div class="steal-price" id="stealPrice">
+        25 COINS
+      </div>
+
+      <p style="color:#aeb8d0;margin-bottom:20px;">
+        Answer correctly to receive the steal price.
+      </p>
+
+      <button class="gold-btn" onclick="startSteal()">
+        STEAL
+      </button>
+
+      <button class="outline-btn" onclick="passSteal()">
+        PASS
+      </button>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- STEAL QUESTION -->
+<section id="stealQuestionScreen" class="screen">
+  <div class="container">
+
+    <div class="scoreboard">
+
+      <div class="score blue">
+        <div class="score-name" id="sqBlueName">
+          BLUE
+        </div>
+
+        <div class="score-number" id="sqBlueScore">
+          100
+        </div>
+      </div>
+
+      <div class="score red">
+        <div class="score-name" id="sqRedName">
+          RED
+        </div>
+
+        <div class="score-number" id="sqRedScore">
+          100
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <div class="category">
+        STEAL ANSWER
+      </div>
+
+      <h2 class="steal-title">
+        ANSWER NOW
+      </h2>
+
+      <div class="timer-label">
+        TIME REMAINING
+      </div>
+
+      <div class="timer" id="stealAnswerTimer">
+        10
+      </div>
+
+      <div class="question">
+        Who built the ark according to God's command?
+      </div>
+
+      <button class="gold-btn" onclick="successfulSteal()">
+        CORRECT
+      </button>
+
+      <button class="outline-btn" onclick="failedSteal()">
+        INCORRECT
+      </button>
+
+    </div>
+
+  </div>
+</section>
+
+
 <!-- RESULT -->
 <section id="resultScreen" class="screen">
   <div class="container">
 
     <div class="card">
-
-      <div id="resultIcon" style="font-size:70px;">
-        🏆
-      </div>
 
       <div id="resultTitle" class="result-title">
         CORRECT!
@@ -633,7 +846,7 @@ label {
       </div>
 
       <button class="gold-btn" onclick="nextRound()">
-        NEXT ROUND →
+        NEXT ROUND
       </button>
 
     </div>
@@ -654,13 +867,24 @@ let blueRep = "";
 let redRep = "";
 
 let currentBid = 0;
-
 let currentTeam = "blue";
-
 let winningTeam = "";
+let stealingTeam = "";
 
 let roundNumber = 1;
 
+let normalTimerInterval = null;
+let stealTimerInterval = null;
+let stealAnswerTimerInterval = null;
+
+let normalTime = 15;
+let stealTime = 10;
+let stealAnswerTime = 10;
+
+let friendUsed = false;
+
+
+/* SCREEN CONTROL */
 
 function show(id) {
 
@@ -671,6 +895,8 @@ function show(id) {
     .classList.add("active");
 }
 
+
+/* GAME START */
 
 function beginGame() {
 
@@ -710,6 +936,8 @@ function beginGame() {
 }
 
 
+/* CATEGORY */
+
 function updateCategoryScoreboard() {
 
   document.getElementById("categoryBlueName")
@@ -725,9 +953,12 @@ function updateCategoryScoreboard() {
     .textContent = redScore;
 
   document.getElementById("roundLabel")
-    .textContent = "ROUND " + roundNumber;
+    .textContent =
+    "ROUND " + roundNumber;
 }
 
+
+/* BIDDING */
 
 function startBidding() {
 
@@ -749,8 +980,8 @@ function updateBidScreen() {
   document.getElementById("turnText")
     .textContent =
     currentTeam === "blue"
-    ? "🔵 " + blueName + " — MAKE YOUR BID"
-    : "🔴 " + redName + " — MAKE YOUR BID";
+    ? blueName + " — MAKE YOUR BID"
+    : redName + " — MAKE YOUR BID";
 
   document.getElementById("bidMessage")
     .textContent = "";
@@ -804,11 +1035,12 @@ function passBid() {
 }
 
 
+/* NORMAL QUESTION */
+
 function openQuestion() {
 
   document.getElementById("winnerText")
     .textContent =
-    "🏆 " +
     (winningTeam === "blue" ? blueName : redName) +
     " WINS THE BID — " +
     currentBid +
@@ -828,7 +1060,14 @@ function openQuestion() {
   document.getElementById("choices")
     .classList.add("hidden");
 
+  normalTime = 15;
+
+  document.getElementById("normalTimer")
+    .textContent = normalTime;
+
   show("questionScreen");
+
+  startNormalTimer();
 }
 
 
@@ -841,6 +1080,37 @@ function updateQuestionScores() {
     .textContent = redScore;
 }
 
+
+function startNormalTimer() {
+
+  clearInterval(normalTimerInterval);
+
+  normalTime = 15;
+
+  document.getElementById("normalTimer")
+    .textContent = normalTime;
+
+  normalTimerInterval =
+    setInterval(function() {
+
+      normalTime--;
+
+      document.getElementById("normalTimer")
+        .textContent = normalTime;
+
+      if (normalTime <= 0) {
+
+        clearInterval(normalTimerInterval);
+
+        wrongAnswer();
+
+      }
+
+    }, 1000);
+}
+
+
+/* MULTIPLE CHOICE */
 
 function showChoices() {
 
@@ -895,7 +1165,58 @@ function selectChoice(choice) {
 }
 
 
+/* CALL A FRIEND */
+
+function callFriend() {
+
+  let score =
+    winningTeam === "blue"
+    ? blueScore
+    : redScore;
+
+  if (friendUsed) {
+
+    alert("Call a Friend can only be used once.");
+
+    return;
+  }
+
+  if (score < 30) {
+
+    alert("This team does not have enough coins.");
+
+    return;
+  }
+
+  if (winningTeam === "blue") {
+
+    blueScore -= 30;
+
+  } else {
+
+    redScore -= 30;
+
+  }
+
+  friendUsed = true;
+
+  updateQuestionScores();
+
+  show("friendScreen");
+}
+
+
+function returnFromFriend() {
+
+  show("questionScreen");
+}
+
+
+/* NORMAL ANSWER */
+
 function correctAnswer() {
+
+  clearInterval(normalTimerInterval);
 
   if (winningTeam === "blue") {
 
@@ -907,11 +1228,18 @@ function correctAnswer() {
 
   }
 
-  showResult(true);
+  showResult(
+    true,
+    "NOAH",
+    currentBid,
+    winningTeam
+  );
 }
 
 
 function wrongAnswer() {
+
+  clearInterval(normalTimerInterval);
 
   if (winningTeam === "blue") {
 
@@ -923,29 +1251,223 @@ function wrongAnswer() {
 
   }
 
-  showResult(false);
+  beginStealOpportunity();
 }
 
 
-function showResult(correct) {
+/* STEAL OPPORTUNITY */
 
-  let teamName =
+function beginStealOpportunity() {
+
+  stealingTeam =
     winningTeam === "blue"
-    ? blueName
-    : redName;
+    ? "red"
+    : "blue";
+
+  let stealPrice =
+    Math.max(0, currentBid - 5);
+
+  document.getElementById("stealTeamText")
+    .textContent =
+    (stealingTeam === "blue" ? blueName : redName) +
+    " — STEAL OPPORTUNITY";
+
+  document.getElementById("stealPrice")
+    .textContent =
+    stealPrice + " COINS";
+
+  document.getElementById("stealBlueName")
+    .textContent = blueName;
+
+  document.getElementById("stealRedName")
+    .textContent = redName;
+
+  document.getElementById("stealBlueScore")
+    .textContent = blueScore;
+
+  document.getElementById("stealRedScore")
+    .textContent = redScore;
+
+  stealTime = 10;
+
+  document.getElementById("stealTimer")
+    .textContent = stealTime;
+
+  show("stealScreen");
+
+  startStealDecisionTimer();
+}
+
+
+function startStealDecisionTimer() {
+
+  clearInterval(stealTimerInterval);
+
+  stealTime = 10;
+
+  document.getElementById("stealTimer")
+    .textContent = stealTime;
+
+  stealTimerInterval =
+    setInterval(function() {
+
+      stealTime--;
+
+      document.getElementById("stealTimer")
+        .textContent = stealTime;
+
+      if (stealTime <= 0) {
+
+        clearInterval(stealTimerInterval);
+
+        passSteal();
+
+      }
+
+    }, 1000);
+}
+
+
+function passSteal() {
+
+  clearInterval(stealTimerInterval);
+
+  revealAnswerAfterSteal();
+
+}
+
+
+/* STEAL */
+
+function startSteal() {
+
+  clearInterval(stealTimerInterval);
+
+  let stealPrice =
+    Math.max(0, currentBid - 5);
 
   let score =
-    winningTeam === "blue"
+    stealingTeam === "blue"
     ? blueScore
     : redScore;
 
-  document.getElementById("resultIcon")
-    .textContent =
-    correct ? "🎉" : "❌";
+  if (score < stealPrice) {
+
+    alert(
+      "This team does not have enough coins to attempt the steal."
+    );
+
+    passSteal();
+
+    return;
+  }
+
+  document.getElementById("sqBlueName")
+    .textContent = blueName;
+
+  document.getElementById("sqRedName")
+    .textContent = redName;
+
+  document.getElementById("sqBlueScore")
+    .textContent = blueScore;
+
+  document.getElementById("sqRedScore")
+    .textContent = redScore;
+
+  stealAnswerTime = 10;
+
+  document.getElementById("stealAnswerTimer")
+    .textContent = stealAnswerTime;
+
+  show("stealQuestionScreen");
+
+  startStealAnswerTimer();
+}
+
+
+function startStealAnswerTimer() {
+
+  clearInterval(stealAnswerTimerInterval);
+
+  stealAnswerTime = 10;
+
+  stealAnswerTimerInterval =
+    setInterval(function() {
+
+      stealAnswerTime--;
+
+      document.getElementById("stealAnswerTimer")
+        .textContent = stealAnswerTime;
+
+      if (stealAnswerTime <= 0) {
+
+        clearInterval(stealAnswerTimerInterval);
+
+        failedSteal();
+
+      }
+
+    }, 1000);
+}
+
+
+function successfulSteal() {
+
+  clearInterval(stealAnswerTimerInterval);
+
+  let stealPrice =
+    Math.max(0, currentBid - 5);
+
+  if (stealingTeam === "blue") {
+
+    blueScore += stealPrice;
+
+  } else {
+
+    redScore += stealPrice;
+
+  }
+
+  showResult(
+    true,
+    "NOAH",
+    stealPrice,
+    stealingTeam
+  );
+}
+
+
+function failedSteal() {
+
+  clearInterval(stealAnswerTimerInterval);
+
+  let stealPrice =
+    Math.max(0, currentBid - 5);
+
+  if (stealingTeam === "blue") {
+
+    blueScore -= stealPrice;
+
+  } else {
+
+    redScore -= stealPrice;
+
+  }
+
+  revealAnswerAfterSteal();
+}
+
+
+/* REVEAL ANSWER */
+
+function revealAnswerAfterSteal() {
+
+  clearInterval(stealTimerInterval);
+  clearInterval(stealAnswerTimerInterval);
 
   document.getElementById("resultTitle")
     .textContent =
-    correct ? "CORRECT!" : "INCORRECT!";
+    "THE CORRECT ANSWER IS";
 
   document.getElementById("resultAnswer")
     .textContent =
@@ -953,23 +1475,73 @@ function showResult(correct) {
 
   document.getElementById("coinChange")
     .textContent =
-    correct
-    ? "+" + currentBid + " COINS"
-    : "-" + currentBid + " COINS";
+    "NO COINS AWARDED";
 
   document.getElementById("newTotal")
     .innerHTML =
-    "<strong>" + teamName +
-    "</strong><br>" +
-    "New Total: 🪙 " + score + " Coins";
+    "Genesis 6:14";
 
   show("resultScreen");
 }
 
 
+/* RESULT */
+
+function showResult(
+  correct,
+  answer,
+  amount,
+  team
+) {
+
+  document.getElementById("resultTitle")
+    .textContent =
+    correct
+    ? "CORRECT!"
+    : "INCORRECT!";
+
+  document.getElementById("resultAnswer")
+    .textContent =
+    answer;
+
+  document.getElementById("coinChange")
+    .textContent =
+    "+" + amount + " COINS";
+
+  let score =
+    team === "blue"
+    ? blueScore
+    : redScore;
+
+  let teamName =
+    team === "blue"
+    ? blueName
+    : redName;
+
+  document.getElementById("newTotal")
+    .innerHTML =
+    "<strong>" +
+    teamName +
+    "</strong><br>" +
+    "New Total: " +
+    score +
+    " Coins";
+
+  show("resultScreen");
+}
+
+
+/* NEXT ROUND */
+
 function nextRound() {
 
+  clearInterval(normalTimerInterval);
+  clearInterval(stealTimerInterval);
+  clearInterval(stealAnswerTimerInterval);
+
   roundNumber++;
+
+  friendUsed = false;
 
   updateCategoryScoreboard();
 
