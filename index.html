@@ -30,9 +30,14 @@ label{display:block;text-align:left;color:#aab5cf;font-size:12px}
 .result-title{font-family:Cinzel,serif;font-size:clamp(40px,6vw,65px);color:#e5bd36;margin:15px 0}.result-answer{font-family:Cinzel,serif;font-size:38px;margin:20px}
 .coin-change{font-size:32px;color:#e5bd36;font-weight:700;margin:20px}.new-total{font-size:24px;margin:10px}.hidden{display:none!important}
 @media(max-width:700px){.team-grid,.scoreboard,.choice-grid{grid-template-columns:1fr}.card{padding:25px}}
+
+.sound-control{position:fixed;top:18px;right:18px;z-index:999;background:rgba(7,17,43,.9);color:#e5bd36;border:1px solid rgba(229,189,54,.6);border-radius:999px;padding:10px 15px;font-weight:700;box-shadow:0 8px 25px rgba(0,0,0,.35)}
+.gameover-title{font-family:Cinzel,serif;font-size:clamp(44px,7vw,78px);color:#e5bd36;margin:10px 0 20px;text-shadow:0 0 25px rgba(229,189,54,.35)}
+.final-score{font-family:Cinzel,serif;font-size:42px;margin:15px;color:#e5bd36}
 </style>
 </head>
 <body>
+<button id="soundToggle" class="sound-control" onclick="toggleSound()">🔊 SOUND ON</button>
 
 <section id="home" class="screen active"><div class="container">
 <h1 class="title">THE BIBLE BID</h1><p class="subtitle">HOW MUCH IS YOUR BIBLE KNOWLEDGE WORTH?</p>
@@ -48,16 +53,16 @@ Teams take turns raising the bid by <strong>10 coins</strong>.<br><br>
 A team may <strong>RAISE</strong> or <strong>PASS</strong>.<br><br>
 The highest bidder wins the opportunity to answer.<br><br>
 The winning team sends <strong>ONE REPRESENTATIVE</strong> to answer.<br><br>
-The representative has <strong>15 seconds</strong> to answer.<br><br>
+The representative has <strong>20 seconds</strong> to answer.<br><br>
 <strong>MULTIPLE CHOICE</strong> costs 20 coins.<br><br>
 <strong>CALL A FRIEND</strong> costs 30 coins and gives an additional <strong>10 seconds</strong> for team discussion.<br><br>
 If the answer is correct, the winning team receives the <strong>winning bid</strong>.<br><br>
 If the answer is wrong or time expires, the winning team loses the <strong>winning bid</strong>.<br><br>
-The other team receives a <strong>10-second STEAL opportunity</strong>.<br><br>
+The other team receives a <strong>15-second STEAL opportunity</strong>.<br><br>
 The steal price is the winning bid <strong>minus 5 coins</strong>.<br><br>
 If the steal is correct, the stealing team receives the <strong>steal price</strong> with no deduction.<br><br>
 If the steal is wrong or time expires, the stealing team loses the <strong>steal price</strong>.<br><br>
-If the other team passes, the correct answer is revealed.
+If a team reaches <strong>0 coins</strong>, the game ends immediately and the other team wins.<br><br>If the other team passes, the correct answer is revealed.
 </p><button class="outline-btn" onclick="show('home')">BACK</button>
 </div></div></section>
 
@@ -114,6 +119,15 @@ If the other team passes, the correct answer is revealed.
 <section id="stealQuestionScreen" class="screen"><div class="container"><div class="card">
 <div class="category">STEAL ANSWER</div><h2 class="steal-title">ANSWER NOW</h2><div class="timer-label">TIME REMAINING</div><div class="timer" id="stealAnswerTimer">10</div>
 <div class="question" id="stealQuestionText"></div><button class="gold-btn" onclick="successfulSteal()">CORRECT</button><button class="outline-btn" onclick="failedSteal()">INCORRECT</button>
+</div></div></section>
+
+<section id="gameOverScreen" class="screen"><div class="container"><div class="card">
+<div class="category">THE BIBLE BID</div>
+<div class="gameover-title">GAME OVER</div>
+<div id="championText" class="result-answer">CHAMPION</div>
+<div id="championScore" class="final-score">100 COINS</div>
+<p id="runnerUpText" style="color:#aeb8d0;font-size:20px;margin:15px 0 30px"></p>
+<button class="gold-btn" onclick="restartGame()">PLAY AGAIN</button>
 </div></div></section>
 
 <section id="resultScreen" class="screen"><div class="container"><div class="card">
@@ -299,13 +313,67 @@ let blueScore=100,redScore=100,blueName="",redName="",blueRep="",redRep="";
 let currentBid=0,currentTeam="blue",winningTeam="",stealingTeam="";
 let roundNumber=1,currentQuestion=null,usedQuestionIndexes=[],friendUsed=false;
 let normalTimerInterval=null,friendTimerInterval=null,stealTimerInterval=null,stealAnswerTimerInterval=null;
-let normalTime=15,friendTime=10,stealTime=10,stealAnswerTime=10;
+let normalTime=20,friendTime=15,stealTime=15,stealAnswerTime=15;
+let audioCtx=null, musicGain=null, musicTimer=null, soundEnabled=true;
+
+
+function initAudio(){
+  if(!soundEnabled)return;
+  if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();}
+  if(audioCtx.state==='suspended') audioCtx.resume();
+  if(!musicTimer) startGameMusic();
+}
+function tone(freq,duration,type='sine',volume=.04,delay=0){
+  if(!soundEnabled||!audioCtx)return;
+  const now=audioCtx.currentTime+delay;
+  const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+  o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(volume,now+.02);g.gain.exponentialRampToValueAtTime(.001,now+duration);
+  o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+duration+.03);
+}
+function playEffect(kind){
+  if(!soundEnabled)return; initAudio();
+  if(kind==='bid'){tone(220,.12,'square',.035);tone(330,.12,'square',.025,.08)}
+  if(kind==='correct'){tone(523,.16,'triangle',.06);tone(659,.18,'triangle',.06,.12);tone(784,.3,'triangle',.07,.24)}
+  if(kind==='wrong'){tone(220,.25,'sawtooth',.05);tone(155,.35,'sawtooth',.05,.18)}
+  if(kind==='steal'){tone(196,.12,'square',.04);tone(247,.12,'square',.04,.12);tone(294,.18,'square',.045,.24)}
+  if(kind==='tick')tone(880,.05,'square',.025)
+  if(kind==='win'){[523,659,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.08,i*.16))}
+}
+function startGameMusic(){
+  if(!soundEnabled||!audioCtx||musicTimer)return;
+  musicGain=audioCtx.createGain();musicGain.gain.value=.018;musicGain.connect(audioCtx.destination);
+  const notes=[110,138.59,164.81,196,164.81,138.59];let i=0;
+  musicTimer=setInterval(()=>{
+    if(!soundEnabled)return;
+    const o=audioCtx.createOscillator();const g=audioCtx.createGain();const now=audioCtx.currentTime;
+    o.type='triangle';o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.9,now+.04);g.gain.exponentialRampToValueAtTime(.001,now+.65);o.connect(g);g.connect(musicGain);o.start(now);o.stop(now+.7);
+  },700);
+}
+function stopGameMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(musicGain){try{musicGain.disconnect()}catch(e){}musicGain=null}}
+function toggleSound(){
+  soundEnabled=!soundEnabled;
+  document.getElementById('soundToggle').textContent=soundEnabled?'🔊 SOUND ON':'🔇 SOUND OFF';
+  if(soundEnabled){initAudio();}else{stopGameMusic();}
+}
+function checkGameOver(){
+  if(blueScore<=0||redScore<=0){
+    clearInterval(normalTimerInterval);clearInterval(friendTimerInterval);clearInterval(stealTimerInterval);clearInterval(stealAnswerTimerInterval);
+    const blueOut=blueScore<=0, winner=blueOut?'red':'blue';
+    document.getElementById('championText').textContent=winner==='blue'?blueName:redName;
+    document.getElementById('championScore').textContent=(winner==='blue'?blueScore:redScore)+' COINS';
+    document.getElementById('runnerUpText').textContent=(blueOut?blueName:redName)+' reached 0 coins. '+(winner==='blue'?redName:blueName)+' wins the game!';
+    show('gameOverScreen');playEffect('win');stopGameMusic();return true;
+  }
+  return false;
+}
+function restartGame(){location.reload()}
 
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active")}
 function beginGame(){
  blueName=document.getElementById("blueName").value.trim();redName=document.getElementById("redName").value.trim();
  blueRep=document.getElementById("blueRep").value.trim();redRep=document.getElementById("redRep").value.trim();
  if(!blueName||!redName){alert("Please enter both team names.");return}
+ initAudio(); playEffect("bid")
  blueScore=100;redScore=100;roundNumber=1;usedQuestionIndexes=[];selectQuestion();updateCategoryScoreboard();show("categoryScreen");
 }
 function selectQuestion(){
@@ -331,7 +399,7 @@ function updateBidScreen(){
 function raiseBid(){
  let score=currentTeam==="blue"?blueScore:redScore;
  if(currentBid+10>score){document.getElementById("bidMessage").textContent="You don't have enough coins to raise that high.";return}
- currentBid+=10;currentTeam=currentTeam==="blue"?"red":"blue";updateBidScreen();
+ currentBid+=10;playEffect("bid");currentTeam=currentTeam==="blue"?"red":"blue";updateBidScreen();
 }
 function passBid(){
  if(currentBid===0){document.getElementById("bidMessage").textContent="A team must make a bid before passing.";return}
@@ -353,37 +421,38 @@ function updateQuestionScores(){
  document.getElementById("qBlueScore").textContent=blueScore;document.getElementById("qRedScore").textContent=redScore;
 }
 function startNormalTimer(){
- clearInterval(normalTimerInterval);normalTime=15;document.getElementById("normalTimer").textContent=normalTime;
- normalTimerInterval=setInterval(()=>{normalTime--;document.getElementById("normalTimer").textContent=normalTime;if(normalTime<=0){clearInterval(normalTimerInterval);wrongAnswer()}},1000);
+ clearInterval(normalTimerInterval);normalTime=20;document.getElementById("normalTimer").textContent=normalTime;
+ normalTimerInterval=setInterval(()=>{normalTime--;document.getElementById("normalTimer").textContent=normalTime;if(normalTime<=5)playEffect("tick");if(normalTime<=0){clearInterval(normalTimerInterval);wrongAnswer()}},1000);
 }
 function showChoices(){
  let score=winningTeam==="blue"?blueScore:redScore;if(score<20){alert("This team does not have enough coins.");return}
  if(winningTeam==="blue")blueScore-=20;else redScore-=20;
- updateQuestionScores();document.getElementById("choices").classList.remove("hidden");document.getElementById("normalAnswer").classList.add("hidden");
+ updateQuestionScores(); if(checkGameOver()) return; document.getElementById("choices").classList.remove("hidden");document.getElementById("normalAnswer").classList.add("hidden");
 }
 function selectChoice(choice){choice===currentQuestion[4]?correctAnswer():wrongAnswer()}
 function callFriend(){
  if(friendUsed){alert("Call a Friend can only be used once.");return}
  let score=winningTeam==="blue"?blueScore:redScore;if(score<30){alert("This team does not have enough coins.");return}
  if(winningTeam==="blue")blueScore-=30;else redScore-=30;
- friendUsed=true;clearInterval(normalTimerInterval);updateQuestionScores();startFriendTimer();
+ friendUsed=true; if(checkGameOver()) return;clearInterval(normalTimerInterval);updateQuestionScores();startFriendTimer();
 }
 function startFriendTimer(){
- friendTime=10;document.getElementById("friendTimer").textContent=friendTime;show("friendScreen");clearInterval(friendTimerInterval);
- friendTimerInterval=setInterval(()=>{friendTime--;document.getElementById("friendTimer").textContent=friendTime;if(friendTime<=0){clearInterval(friendTimerInterval);returnFromFriend()}},1000);
+ friendTime=15;document.getElementById("friendTimer").textContent=friendTime;show("friendScreen");clearInterval(friendTimerInterval);
+ friendTimerInterval=setInterval(()=>{friendTime--; if(friendTime<=5)playEffect("tick");document.getElementById("friendTimer").textContent=friendTime;if(friendTime<=0){clearInterval(friendTimerInterval);returnFromFriend()}},1000);
 }
 function returnFromFriend(){clearInterval(friendTimerInterval);show("questionScreen");startNormalTimer()}
 function correctAnswer(){
- clearInterval(normalTimerInterval);
+ clearInterval(normalTimerInterval); playEffect("correct");
  if(winningTeam==="blue")blueScore+=currentBid;else redScore+=currentBid;
  showResult("CORRECT!",currentQuestion[3][currentQuestion[4]],"+"+currentBid+" COINS",winningTeam);
 }
 function wrongAnswer(){
  clearInterval(normalTimerInterval);
  if(winningTeam==="blue")blueScore-=currentBid;else redScore-=currentBid;
- beginStealOpportunity();
+ playEffect("wrong"); if(checkGameOver()) return; beginStealOpportunity();
 }
 function beginStealOpportunity(){
+ playEffect("steal");
  stealingTeam=winningTeam==="blue"?"red":"blue";let price=Math.max(0,currentBid-5);
  document.getElementById("stealTeamText").textContent=(stealingTeam==="blue"?blueName:redName)+" — STEAL OPPORTUNITY";
  document.getElementById("stealPrice").textContent=price+" COINS";
@@ -392,27 +461,28 @@ function beginStealOpportunity(){
  startStealDecisionTimer();show("stealScreen");
 }
 function startStealDecisionTimer(){
- clearInterval(stealTimerInterval);stealTime=10;document.getElementById("stealTimer").textContent=stealTime;
- stealTimerInterval=setInterval(()=>{stealTime--;document.getElementById("stealTimer").textContent=stealTime;if(stealTime<=0){clearInterval(stealTimerInterval);passSteal()}},1000);
+ clearInterval(stealTimerInterval);stealTime=15;document.getElementById("stealTimer").textContent=stealTime;
+ stealTimerInterval=setInterval(()=>{stealTime--; if(stealTime<=5)playEffect("tick"); document.getElementById("stealTimer").textContent=stealTime;if(stealTime<=0){clearInterval(stealTimerInterval);passSteal()}},1000);
 }
 function passSteal(){clearInterval(stealTimerInterval);revealAnswer()}
 function startSteal(){
  clearInterval(stealTimerInterval);let price=Math.max(0,currentBid-5),score=stealingTeam==="blue"?blueScore:redScore;
  if(score<price){alert("This team does not have enough coins to attempt the steal.");passSteal();return}
- stealAnswerTime=10;document.getElementById("stealAnswerTimer").textContent=10;show("stealQuestionScreen");startStealAnswerTimer();
+ stealAnswerTime=15;document.getElementById("stealAnswerTimer").textContent=15;show("stealQuestionScreen");startStealAnswerTimer();
 }
 function startStealAnswerTimer(){
  clearInterval(stealAnswerTimerInterval);stealAnswerTime=10;
- stealAnswerTimerInterval=setInterval(()=>{stealAnswerTime--;document.getElementById("stealAnswerTimer").textContent=stealAnswerTime;if(stealAnswerTime<=0){clearInterval(stealAnswerTimerInterval);failedSteal()}},1000);
+ stealAnswerTimerInterval=setInterval(()=>{stealAnswerTime--; if(stealAnswerTime<=5)playEffect("tick"); document.getElementById("stealAnswerTimer").textContent=stealAnswerTime;if(stealAnswerTime<=0){clearInterval(stealAnswerTimerInterval);failedSteal()}},1000);
 }
 function successfulSteal(){
- clearInterval(stealAnswerTimerInterval);let price=Math.max(0,currentBid-5);
+ clearInterval(stealAnswerTimerInterval); playEffect("correct");let price=Math.max(0,currentBid-5);
  if(stealingTeam==="blue")blueScore+=price;else redScore+=price;
  showResult("STEAL SUCCESSFUL",currentQuestion[3][currentQuestion[4]],"+"+price+" COINS",stealingTeam);
 }
 function failedSteal(){
  clearInterval(stealAnswerTimerInterval);let price=Math.max(0,currentBid-5);
  if(stealingTeam==="blue")blueScore-=price;else redScore-=price;
+ playEffect("wrong"); if(checkGameOver()) return;
  showResult("STEAL FAILED",currentQuestion[3][currentQuestion[4]],"−"+price+" COINS",stealingTeam);
 }
 function revealAnswer(){
