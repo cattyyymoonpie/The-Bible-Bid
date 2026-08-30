@@ -190,12 +190,6 @@ label {
   max-width: 900px;
 }
 
-.answer-box {
-  font-size: 22px;
-  color: #e5bd36;
-  margin: 25px;
-}
-
 .choice-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -220,6 +214,31 @@ label {
   font-size: 22px;
   margin: 20px;
   font-weight: 600;
+}
+
+.result-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(40px,6vw,65px);
+  color: #e5bd36;
+  margin: 15px 0;
+}
+
+.result-answer {
+  font-family: 'Cinzel', serif;
+  font-size: 38px;
+  margin: 20px;
+}
+
+.coin-change {
+  font-size: 32px;
+  color: #e5bd36;
+  font-weight: 700;
+  margin: 20px;
+}
+
+.new-total {
+  font-size: 24px;
+  margin: 10px;
 }
 
 .hidden {
@@ -413,6 +432,7 @@ label {
       <p>COINS</p>
 
       <div>
+
         <button class="gold-btn" onclick="raiseBid()">
           ⬆ RAISE
         </button>
@@ -420,6 +440,7 @@ label {
         <button class="outline-btn" onclick="passBid()">
           ✋ PASS
         </button>
+
       </div>
 
       <p id="bidMessage" class="message"></p>
@@ -482,7 +503,12 @@ label {
 
       </div>
 
+
       <div id="choices" class="hidden">
+
+        <p style="color:#aeb8d0;margin-bottom:15px;">
+          Choose your answer:
+        </p>
 
         <div class="choice-grid">
 
@@ -506,30 +532,44 @@ label {
 
       </div>
 
-      <p id="answerMessage" class="message"></p>
-
     </div>
 
   </div>
 </section>
 
 
-<!-- WINNER -->
-<section id="winner" class="screen">
+<!-- RESULT -->
+<section id="resultScreen" class="screen">
   <div class="container">
 
     <div class="card">
 
-      <div style="font-size:70px;">🏆</div>
+      <div id="resultIcon" style="font-size:70px;">
+        🏆
+      </div>
 
-      <h2 class="gold" style="font-size:55px;">
-        ROUND COMPLETE
-      </h2>
+      <div id="resultTitle" class="result-title">
+        CORRECT!
+      </div>
 
-      <p id="finalScore" style="font-size:24px;margin:30px;"></p>
+      <div id="resultAnswer" class="result-answer">
+        NOAH
+      </div>
 
-      <button class="gold-btn" onclick="show('home')">
-        RETURN HOME
+      <p style="color:#aeb8d0;">
+        Genesis 6:14
+      </p>
+
+      <div id="coinChange" class="coin-change">
+        +30 COINS
+      </div>
+
+      <div id="newTotal" class="new-total">
+        Team Total: 130 Coins
+      </div>
+
+      <button class="gold-btn" onclick="nextRound()">
+        NEXT ROUND →
       </button>
 
     </div>
@@ -552,9 +592,11 @@ let redRep = "";
 let currentBid = 0;
 
 let currentTeam = "blue";
+
 let winningTeam = "";
 
-let passedTeam = "";
+let roundNumber = 1;
+
 
 function show(id) {
 
@@ -590,6 +632,8 @@ function beginGame() {
   blueScore = 100;
   redScore = 100;
 
+  roundNumber = 1;
+
   document.getElementById("blueDisplay").textContent =
     blueName;
 
@@ -605,8 +649,6 @@ function startBidding() {
   currentBid = 0;
 
   currentTeam = "blue";
-
-  passedTeam = "";
 
   updateBidScreen();
 
@@ -701,9 +743,6 @@ function openQuestion() {
   document.getElementById("choices")
     .classList.add("hidden");
 
-  document.getElementById("answerMessage")
-    .textContent = "";
-
   show("questionScreen");
 }
 
@@ -733,9 +772,13 @@ function showChoices() {
   }
 
   if (winningTeam === "blue") {
+
     blueScore -= 20;
+
   } else {
+
     redScore -= 20;
+
   }
 
   updateQuestionScores();
@@ -749,6 +792,11 @@ function showChoices() {
 
 
 function selectChoice(choice) {
+
+  document.querySelectorAll(".choice")
+    .forEach(button => {
+      button.disabled = true;
+    });
 
   if (choice === 2) {
 
@@ -774,9 +822,7 @@ function correctAnswer() {
 
   }
 
-  finishRound(
-    "✓ CORRECT! The answer is NOAH."
-  );
+  showResult(true);
 }
 
 
@@ -792,30 +838,59 @@ function wrongAnswer() {
 
   }
 
-  finishRound(
-    "✗ INCORRECT! The answer is NOAH."
-  );
+  showResult(false);
 }
 
 
-function finishRound(message) {
+function showResult(correct) {
 
-  updateQuestionScores();
+  let teamName =
+    winningTeam === "blue"
+    ? blueName
+    : redName;
 
-  document.getElementById("answerMessage")
-    .textContent = message;
+  let score =
+    winningTeam === "blue"
+    ? blueScore
+    : redScore;
 
-  setTimeout(() => {
+  document.getElementById("resultIcon")
+    .textContent =
+    correct ? "🎉" : "❌";
 
-    document.getElementById("finalScore")
-      .innerHTML =
-      blueName + ": 🪙 " + blueScore +
-      "<br><br>" +
-      redName + ": 🪙 " + redScore;
+  document.getElementById("resultTitle")
+    .textContent =
+    correct ? "CORRECT!" : "INCORRECT!";
 
-    show("winner");
+  document.getElementById("resultAnswer")
+    .textContent =
+    "NOAH";
 
-  }, 1800);
+  document.getElementById("coinChange")
+    .textContent =
+    correct
+    ? "+" + currentBid + " COINS"
+    : "-" + currentBid + " COINS";
+
+  document.getElementById("newTotal")
+    .innerHTML =
+    "<strong>" + teamName +
+    "</strong><br>" +
+    "New Total: 🪙 " + score + " Coins";
+
+  show("resultScreen");
+}
+
+
+function nextRound() {
+
+  roundNumber++;
+
+  document.querySelector("#categoryScreen .category")
+    .textContent =
+    "ROUND " + roundNumber;
+
+  show("categoryScreen");
 }
 
 </script>
