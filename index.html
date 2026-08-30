@@ -275,10 +275,6 @@ label {
   margin: 10px;
 }
 
-.round-scoreboard {
-  margin: 25px 0 35px;
-}
-
 .hidden {
   display: none !important;
 }
@@ -299,10 +295,8 @@ label {
 
 <body>
 
-<!-- HOME -->
 <section id="home" class="screen active">
   <div class="container">
-
     <h1 class="title">THE BIBLE BID</h1>
 
     <p class="subtitle">
@@ -316,12 +310,10 @@ label {
     <button class="outline-btn" onclick="show('rules')">
       RULES
     </button>
-
   </div>
 </section>
 
 
-<!-- RULES -->
 <section id="rules" class="screen">
   <div class="container">
     <div class="card">
@@ -349,24 +341,31 @@ label {
         The representative has
         <strong>15 seconds</strong> to answer.<br><br>
 
-        The representative may answer directly,
-        buy <strong>MULTIPLE CHOICE for 20 coins</strong>,
-        or <strong>CALL A FRIEND for 30 coins</strong>.<br><br>
+        <strong>MULTIPLE CHOICE</strong> costs 20 coins.<br><br>
+
+        <strong>CALL A FRIEND</strong> costs 30 coins and pauses
+        the timer for an additional 10 seconds of team discussion.<br><br>
+
+        If the answer is correct, the winning team receives
+        the amount of the winning bid.<br><br>
 
         If the answer is wrong or time expires,
-        the other team gets a chance to
-        <strong>STEAL</strong>.<br><br>
+        the winning team loses the amount of the winning bid.<br><br>
+
+        The other team then receives a
+        <strong>10-second STEAL opportunity</strong>.<br><br>
 
         The steal price is the winning bid
         <strong>minus 5 coins</strong>.<br><br>
 
-        The stealing team has
-        <strong>10 seconds</strong> to decide and answer.<br><br>
+        If the steal is correct, the stealing team receives
+        the steal price.<br><br>
 
-        A successful steal earns the steal price.
-        A failed steal loses the steal price.<br><br>
+        If the steal is wrong, the stealing team loses
+        the steal price.<br><br>
 
-        If the other team passes, the correct answer is revealed.
+        If the other team passes or time expires,
+        the correct answer is revealed.
       </p>
 
       <button class="outline-btn" onclick="show('home')">
@@ -378,7 +377,6 @@ label {
 </section>
 
 
-<!-- SETUP -->
 <section id="setup" class="screen">
   <div class="container">
     <div class="card">
@@ -420,33 +418,20 @@ label {
 </section>
 
 
-<!-- CATEGORY -->
 <section id="categoryScreen" class="screen">
   <div class="container">
 
-    <div class="scoreboard round-scoreboard">
+    <div class="scoreboard">
 
       <div class="score blue">
-        <div class="score-name" id="categoryBlueName">
-          BLUE TEAM
-        </div>
-
-        <div class="score-number" id="categoryBlueScore">
-          100
-        </div>
-
+        <div class="score-name" id="categoryBlueName">BLUE TEAM</div>
+        <div class="score-number" id="categoryBlueScore">100</div>
         COINS
       </div>
 
       <div class="score red">
-        <div class="score-name" id="categoryRedName">
-          RED TEAM
-        </div>
-
-        <div class="score-number" id="categoryRedScore">
-          100
-        </div>
-
+        <div class="score-name" id="categoryRedName">RED TEAM</div>
+        <div class="score-number" id="categoryRedScore">100</div>
         COINS
       </div>
 
@@ -476,33 +461,20 @@ label {
 </section>
 
 
-<!-- BIDDING -->
 <section id="bidding" class="screen">
   <div class="container">
 
     <div class="scoreboard">
 
       <div class="score blue">
-        <div class="score-name" id="blueDisplay">
-          BLUE TEAM
-        </div>
-
-        <div class="score-number" id="blueScore">
-          100
-        </div>
-
+        <div class="score-name" id="blueDisplay">BLUE TEAM</div>
+        <div class="score-number" id="blueScore">100</div>
         COINS
       </div>
 
       <div class="score red">
-        <div class="score-name" id="redDisplay">
-          RED TEAM
-        </div>
-
-        <div class="score-number" id="redScore">
-          100
-        </div>
-
+        <div class="score-name" id="redDisplay">RED TEAM</div>
+        <div class="score-number" id="redScore">100</div>
         COINS
       </div>
 
@@ -524,17 +496,13 @@ label {
 
       <p>COINS</p>
 
-      <div>
+      <button class="gold-btn" onclick="raiseBid()">
+        RAISE
+      </button>
 
-        <button class="gold-btn" id="raiseButton" onclick="raiseBid()">
-          RAISE
-        </button>
-
-        <button class="outline-btn" onclick="passBid()">
-          PASS
-        </button>
-
-      </div>
+      <button class="outline-btn" onclick="passBid()">
+        PASS
+      </button>
 
       <p id="bidMessage" class="message"></p>
 
@@ -544,30 +512,19 @@ label {
 </section>
 
 
-<!-- QUESTION -->
 <section id="questionScreen" class="screen">
   <div class="container">
 
     <div class="scoreboard">
 
       <div class="score blue">
-        <div class="score-name" id="qBlueName">
-          BLUE
-        </div>
-
-        <div class="score-number" id="qBlueScore">
-          100
-        </div>
+        <div class="score-name" id="qBlueName">BLUE</div>
+        <div class="score-number" id="qBlueScore">100</div>
       </div>
 
       <div class="score red">
-        <div class="score-name" id="qRedName">
-          RED
-        </div>
-
-        <div class="score-number" id="qRedScore">
-          100
-        </div>
+        <div class="score-name" id="qRedName">RED</div>
+        <div class="score-number" id="qRedScore">100</div>
       </div>
 
     </div>
@@ -616,7 +573,6 @@ label {
 
       </div>
 
-
       <div id="choices" class="hidden">
 
         <p style="color:#aeb8d0;margin-bottom:15px;">
@@ -651,7 +607,6 @@ label {
 </section>
 
 
-<!-- CALL A FRIEND -->
 <section id="friendScreen" class="screen">
   <div class="container">
 
@@ -662,20 +617,25 @@ label {
       </div>
 
       <h2 class="gold" style="font-size:45px;">
-        30 COINS
+        TEAM DISCUSSION
       </h2>
 
+      <div class="timer-label">
+        EXTRA TIME
+      </div>
+
+      <div class="timer" id="friendTimer">
+        10
+      </div>
+
       <p style="margin:25px;color:#c8cede;">
-        The representative may now consult one teammate.
+        Discuss the question with your teammate.
       </p>
 
-      <p style="color:#aeb8d0;margin-bottom:25px;">
-        The 15-second question timer continues.
+      <p style="color:#aeb8d0;">
+        When the timer ends, return to the question
+        and give your final answer.
       </p>
-
-      <button class="gold-btn" onclick="returnFromFriend()">
-        RETURN TO QUESTION
-      </button>
 
     </div>
 
@@ -683,30 +643,19 @@ label {
 </section>
 
 
-<!-- STEAL -->
 <section id="stealScreen" class="screen">
   <div class="container">
 
     <div class="scoreboard">
 
       <div class="score blue">
-        <div class="score-name" id="stealBlueName">
-          BLUE
-        </div>
-
-        <div class="score-number" id="stealBlueScore">
-          100
-        </div>
+        <div class="score-name" id="stealBlueName">BLUE</div>
+        <div class="score-number" id="stealBlueScore">100</div>
       </div>
 
       <div class="score red">
-        <div class="score-name" id="stealRedName">
-          RED
-        </div>
-
-        <div class="score-number" id="stealRedScore">
-          100
-        </div>
+        <div class="score-name" id="stealRedName">RED</div>
+        <div class="score-number" id="stealRedScore">100</div>
       </div>
 
     </div>
@@ -737,10 +686,6 @@ label {
         25 COINS
       </div>
 
-      <p style="color:#aeb8d0;margin-bottom:20px;">
-        Answer correctly to receive the steal price.
-      </p>
-
       <button class="gold-btn" onclick="startSteal()">
         STEAL
       </button>
@@ -755,33 +700,8 @@ label {
 </section>
 
 
-<!-- STEAL QUESTION -->
 <section id="stealQuestionScreen" class="screen">
   <div class="container">
-
-    <div class="scoreboard">
-
-      <div class="score blue">
-        <div class="score-name" id="sqBlueName">
-          BLUE
-        </div>
-
-        <div class="score-number" id="sqBlueScore">
-          100
-        </div>
-      </div>
-
-      <div class="score red">
-        <div class="score-name" id="sqRedName">
-          RED
-        </div>
-
-        <div class="score-number" id="sqRedScore">
-          100
-        </div>
-      </div>
-
-    </div>
 
     <div class="card">
 
@@ -819,7 +739,6 @@ label {
 </section>
 
 
-<!-- RESULT -->
 <section id="resultScreen" class="screen">
   <div class="container">
 
@@ -874,29 +793,31 @@ let stealingTeam = "";
 let roundNumber = 1;
 
 let normalTimerInterval = null;
+let friendTimerInterval = null;
 let stealTimerInterval = null;
 let stealAnswerTimerInterval = null;
 
 let normalTime = 15;
+let friendTime = 10;
 let stealTime = 10;
 let stealAnswerTime = 10;
 
 let friendUsed = false;
 
 
-/* SCREEN CONTROL */
+/* SCREEN */
 
 function show(id) {
 
   document.querySelectorAll(".screen")
-    .forEach(s => s.classList.remove("active"));
+    .forEach(screen => screen.classList.remove("active"));
 
   document.getElementById(id)
     .classList.add("active");
 }
 
 
-/* GAME START */
+/* START GAME */
 
 function beginGame() {
 
@@ -921,14 +842,7 @@ function beginGame() {
 
   blueScore = 100;
   redScore = 100;
-
   roundNumber = 1;
-
-  document.getElementById("blueDisplay").textContent =
-    blueName;
-
-  document.getElementById("redDisplay").textContent =
-    redName;
 
   updateCategoryScoreboard();
 
@@ -936,7 +850,7 @@ function beginGame() {
 }
 
 
-/* CATEGORY */
+/* SCOREBOARD */
 
 function updateCategoryScoreboard() {
 
@@ -953,8 +867,7 @@ function updateCategoryScoreboard() {
     .textContent = redScore;
 
   document.getElementById("roundLabel")
-    .textContent =
-    "ROUND " + roundNumber;
+    .textContent = "ROUND " + roundNumber;
 }
 
 
@@ -963,7 +876,6 @@ function updateCategoryScoreboard() {
 function startBidding() {
 
   currentBid = 0;
-
   currentTeam = "blue";
 
   updateBidScreen();
@@ -985,6 +897,12 @@ function updateBidScreen() {
 
   document.getElementById("bidMessage")
     .textContent = "";
+
+  document.getElementById("blueScore")
+    .textContent = blueScore;
+
+  document.getElementById("redScore")
+    .textContent = redScore;
 }
 
 
@@ -1035,9 +953,11 @@ function passBid() {
 }
 
 
-/* NORMAL QUESTION */
+/* QUESTION */
 
 function openQuestion() {
+
+  friendUsed = false;
 
   document.getElementById("winnerText")
     .textContent =
@@ -1045,12 +965,6 @@ function openQuestion() {
     " WINS THE BID — " +
     currentBid +
     " COINS";
-
-  document.getElementById("qBlueName")
-    .textContent = blueName;
-
-  document.getElementById("qRedName")
-    .textContent = redName;
 
   updateQuestionScores();
 
@@ -1148,11 +1062,6 @@ function showChoices() {
 
 function selectChoice(choice) {
 
-  document.querySelectorAll(".choice")
-    .forEach(button => {
-      button.disabled = true;
-    });
-
   if (choice === 2) {
 
     correctAnswer();
@@ -1169,17 +1078,17 @@ function selectChoice(choice) {
 
 function callFriend() {
 
-  let score =
-    winningTeam === "blue"
-    ? blueScore
-    : redScore;
-
   if (friendUsed) {
 
     alert("Call a Friend can only be used once.");
 
     return;
   }
+
+  let score =
+    winningTeam === "blue"
+    ? blueScore
+    : redScore;
 
   if (score < 30) {
 
@@ -1200,15 +1109,52 @@ function callFriend() {
 
   friendUsed = true;
 
+  clearInterval(normalTimerInterval);
+
   updateQuestionScores();
 
+  startFriendTimer();
+}
+
+
+function startFriendTimer() {
+
+  friendTime = 10;
+
+  document.getElementById("friendTimer")
+    .textContent = friendTime;
+
   show("friendScreen");
+
+  clearInterval(friendTimerInterval);
+
+  friendTimerInterval =
+    setInterval(function() {
+
+      friendTime--;
+
+      document.getElementById("friendTimer")
+        .textContent = friendTime;
+
+      if (friendTime <= 0) {
+
+        clearInterval(friendTimerInterval);
+
+        returnFromFriend();
+
+      }
+
+    }, 1000);
 }
 
 
 function returnFromFriend() {
 
+  clearInterval(friendTimerInterval);
+
   show("questionScreen");
+
+  startNormalTimer();
 }
 
 
@@ -1229,9 +1175,9 @@ function correctAnswer() {
   }
 
   showResult(
-    true,
+    "CORRECT!",
     "NOAH",
-    currentBid,
+    "+" + currentBid + " COINS",
     winningTeam
   );
 }
@@ -1305,9 +1251,6 @@ function startStealDecisionTimer() {
 
   stealTime = 10;
 
-  document.getElementById("stealTimer")
-    .textContent = stealTime;
-
   stealTimerInterval =
     setInterval(function() {
 
@@ -1332,8 +1275,7 @@ function passSteal() {
 
   clearInterval(stealTimerInterval);
 
-  revealAnswerAfterSteal();
-
+  revealAnswer();
 }
 
 
@@ -1361,18 +1303,6 @@ function startSteal() {
 
     return;
   }
-
-  document.getElementById("sqBlueName")
-    .textContent = blueName;
-
-  document.getElementById("sqRedName")
-    .textContent = redName;
-
-  document.getElementById("sqBlueScore")
-    .textContent = blueScore;
-
-  document.getElementById("sqRedScore")
-    .textContent = redScore;
 
   stealAnswerTime = 10;
 
@@ -1429,9 +1359,9 @@ function successfulSteal() {
   }
 
   showResult(
-    true,
+    "STEAL SUCCESSFUL",
     "NOAH",
-    stealPrice,
+    "+" + stealPrice + " COINS",
     stealingTeam
   );
 }
@@ -1454,13 +1384,18 @@ function failedSteal() {
 
   }
 
-  revealAnswerAfterSteal();
+  showResult(
+    "STEAL FAILED",
+    "NOAH",
+    "−" + stealPrice + " COINS",
+    stealingTeam
+  );
 }
 
 
-/* REVEAL ANSWER */
+/* ANSWER REVEAL */
 
-function revealAnswerAfterSteal() {
+function revealAnswer() {
 
   clearInterval(stealTimerInterval);
   clearInterval(stealAnswerTimerInterval);
@@ -1475,7 +1410,7 @@ function revealAnswerAfterSteal() {
 
   document.getElementById("coinChange")
     .textContent =
-    "NO COINS AWARDED";
+    "NO COIN CHANGE";
 
   document.getElementById("newTotal")
     .innerHTML =
@@ -1488,25 +1423,20 @@ function revealAnswerAfterSteal() {
 /* RESULT */
 
 function showResult(
-  correct,
+  title,
   answer,
-  amount,
+  coinChange,
   team
 ) {
 
   document.getElementById("resultTitle")
-    .textContent =
-    correct
-    ? "CORRECT!"
-    : "INCORRECT!";
+    .textContent = title;
 
   document.getElementById("resultAnswer")
-    .textContent =
-    answer;
+    .textContent = answer;
 
   document.getElementById("coinChange")
-    .textContent =
-    "+" + amount + " COINS";
+    .textContent = coinChange;
 
   let score =
     team === "blue"
@@ -1536,12 +1466,11 @@ function showResult(
 function nextRound() {
 
   clearInterval(normalTimerInterval);
+  clearInterval(friendTimerInterval);
   clearInterval(stealTimerInterval);
   clearInterval(stealAnswerTimerInterval);
 
   roundNumber++;
-
-  friendUsed = false;
 
   updateCategoryScoreboard();
 
