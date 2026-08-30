@@ -1,479 +1,647 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Bible Bid</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bible Bid</title>
 
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at center, #18284d 0%, #0b1530 45%, #050b1c 100%);
-      color: white;
-      font-family: 'Poppins', sans-serif;
-      overflow: hidden;
-    }
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #18284d 0%, #0b1530 45%, #050b1c 100%);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+}
 
-    .screen {
-      min-height: 100vh;
-      width: 100%;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 30px;
-      position: relative;
-    }
+.screen {
+  min-height: 100vh;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
 
-    .screen.active {
-      display: flex;
-      animation: fadeIn 0.6s ease;
-    }
+.screen.active {
+  display: flex;
+}
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
+.container {
+  width: 100%;
+  max-width: 1100px;
+  text-align: center;
+}
 
-    /* GOLD LIGHT */
-    .gold-glow {
-      position: absolute;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(
-        circle,
-        rgba(212, 175, 55, 0.18) 0%,
-        rgba(212, 175, 55, 0.05) 35%,
-        transparent 70%
-      );
-      pointer-events: none;
-    }
+h1, h2, h3 {
+  font-family: 'Cinzel', serif;
+}
 
-    /* HOME */
-    .home-content {
-      text-align: center;
-      z-index: 2;
-      max-width: 900px;
-    }
+.title {
+  font-size: clamp(50px, 8vw, 110px);
+  color: #e6b82e;
+  text-shadow: 0 0 20px rgba(230,184,46,.4);
+  letter-spacing: 4px;
+}
 
-    .book-icon {
-      font-size: 65px;
-      margin-bottom: 20px;
-      filter: drop-shadow(0 0 18px rgba(212,175,55,.5));
-      animation: float 3s ease-in-out infinite;
-    }
+.subtitle {
+  margin: 25px 0 45px;
+  font-size: 20px;
+  letter-spacing: 4px;
+  color: #ddd;
+}
 
-    @keyframes float {
-      0%, 100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-8px);
-      }
-    }
+button {
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  border: none;
+}
 
-    .title {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(45px, 8vw, 100px);
-      letter-spacing: 5px;
-      color: #d4af37;
-      text-shadow:
-        0 0 10px rgba(212,175,55,.35),
-        0 4px 20px rgba(0,0,0,.5);
-    }
+.gold-btn {
+  background: linear-gradient(135deg, #e5bd36, #b88b16);
+  color: #07112b;
+  padding: 18px 45px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 10px;
+}
 
-    .subtitle {
-      margin-top: 15px;
-      font-size: clamp(14px, 2vw, 22px);
-      letter-spacing: 3px;
-      color: #e7e9ef;
-    }
+.outline-btn {
+  background: transparent;
+  color: #e5bd36;
+  border: 1px solid #e5bd36;
+  padding: 17px 40px;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 10px;
+}
 
-    .divider {
-      width: 180px;
-      height: 2px;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        #d4af37,
-        transparent
-      );
-      margin: 30px auto;
-    }
+.card {
+  background: rgba(15,28,58,.9);
+  border: 1px solid rgba(229,189,54,.35);
+  border-radius: 18px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+}
 
-    .button {
-      border: 1px solid #d4af37;
-      background: linear-gradient(145deg, #d4af37, #a98216);
-      color: #07112b;
-      padding: 15px 42px;
-      border-radius: 8px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: .25s ease;
-      box-shadow: 0 8px 25px rgba(0,0,0,.35);
-      margin: 7px;
-    }
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin: 40px 0;
+}
 
-    .button:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 30px rgba(212,175,55,.25);
-    }
+.team-card {
+  padding: 30px;
+  background: #101d3c;
+  border: 1px solid #34405d;
+  border-radius: 16px;
+}
 
-    .button.secondary {
-      background: transparent;
-      color: #d4af37;
-    }
+.team-card h3 {
+  color: #e5bd36;
+  font-size: 26px;
+  margin-bottom: 25px;
+}
 
-    .version {
-      position: absolute;
-      bottom: 20px;
-      left: 0;
-      right: 0;
-      text-align: center;
-      color: #7f8aa8;
-      font-size: 12px;
-      letter-spacing: 1px;
-    }
+input {
+  width: 100%;
+  padding: 16px;
+  margin: 8px 0 20px;
+  border-radius: 8px;
+  border: 1px solid #465271;
+  background: #080f25;
+  color: white;
+  font-size: 16px;
+}
 
-    /* RULES */
-    .panel {
-      width: min(900px, 100%);
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 45px;
-      background: rgba(7, 17, 43, .85);
-      border: 1px solid rgba(212,175,55,.35);
-      border-radius: 18px;
-      box-shadow: 0 25px 70px rgba(0,0,0,.4);
-      backdrop-filter: blur(10px);
-      z-index: 2;
-    }
+input:focus {
+  outline: 1px solid #e5bd36;
+}
 
-    .section-title {
-      font-family: 'Cinzel', serif;
-      text-align: center;
-      color: #d4af37;
-      font-size: clamp(30px, 5vw, 52px);
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-    }
+.label {
+  display: block;
+  text-align: left;
+  color: #aeb7cf;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
 
-    .section-subtitle {
-      text-align: center;
-      color: #9da8c2;
-      margin-bottom: 35px;
-    }
+.scoreboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 30px;
+}
 
-    .rule {
-      display: flex;
-      gap: 20px;
-      align-items: flex-start;
-      padding: 20px 0;
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
+.score {
+  padding: 20px;
+  border-radius: 12px;
+  background: #101d3c;
+  border: 1px solid #34405d;
+}
 
-    .rule-icon {
-      font-size: 32px;
-      min-width: 45px;
-      text-align: center;
-    }
+.score.blue {
+  border-top: 4px solid #2196f3;
+}
 
-    .rule h3 {
-      color: #d4af37;
-      margin-bottom: 5px;
-      font-size: 17px;
-    }
+.score.red {
+  border-top: 4px solid #f44336;
+}
 
-    .rule p {
-      color: #d9deeb;
-      line-height: 1.6;
-      font-size: 14px;
-    }
+.score-name {
+  font-size: 18px;
+  font-weight: 600;
+}
 
-    /* SETUP */
-    .teams {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 25px;
-      margin: 30px 0;
-    }
+.score-number {
+  font-size: 42px;
+  color: #e5bd36;
+  font-weight: 700;
+}
 
-    .team-card {
-      padding: 25px;
-      border: 1px solid rgba(212,175,55,.25);
-      border-radius: 14px;
-      background: rgba(255,255,255,.03);
-    }
+.category {
+  color: #e5bd36;
+  font-size: 15px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
 
-    .team-card h3 {
-      font-family: 'Cinzel', serif;
-      color: #d4af37;
-      margin-bottom: 20px;
-      text-align: center;
-      font-size: 22px;
-    }
+.question {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(22px, 3vw, 36px);
+  line-height: 1.4;
+  margin: 20px auto 35px;
+  max-width: 900px;
+}
 
-    label {
-      display: block;
-      color: #aeb8d0;
-      font-size: 12px;
-      margin-bottom: 6px;
-    }
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
 
-    input {
-      width: 100%;
-      padding: 12px;
-      margin-bottom: 15px;
-      background: rgba(0,0,0,.25);
-      border: 1px solid rgba(212,175,55,.25);
-      border-radius: 7px;
-      color: white;
-      outline: none;
-      font-family: 'Poppins', sans-serif;
-    }
+.answer {
+  background: #111f40;
+  color: white;
+  border: 1px solid #3c4b6c;
+  border-radius: 10px;
+  padding: 18px;
+  font-size: 17px;
+  text-align: left;
+}
 
-    input:focus {
-      border-color: #d4af37;
-    }
+.answer:hover {
+  border-color: #e5bd36;
+  background: #17284d;
+}
 
-    .center {
-      text-align: center;
-    }
+.answer.correct {
+  background: #176b45;
+  border-color: #42d394;
+}
 
-    /* RESPONSIVE */
-    @media (max-width: 700px) {
-      body {
-        overflow-y: auto;
-      }
+.answer.wrong {
+  background: #742b32;
+  border-color: #e45b64;
+}
 
-      .screen {
-        padding: 20px;
-      }
+.hidden {
+  display: none !important;
+}
 
-      .panel {
-        padding: 25px;
-      }
+#message {
+  margin-top: 25px;
+  font-size: 20px;
+  font-weight: 600;
+}
 
-      .teams {
-        grid-template-columns: 1fr;
-      }
+.rules {
+  text-align: left;
+  line-height: 1.8;
+  max-width: 750px;
+  margin: auto;
+}
 
-      .title {
-        letter-spacing: 2px;
-      }
-    }
-  </style>
+.rules li {
+  margin: 12px 0;
+}
+
+@media(max-width: 700px) {
+  .team-grid,
+  .scoreboard,
+  .answers {
+    grid-template-columns: 1fr;
+  }
+
+  .screen {
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 48px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- HOME SCREEN -->
-  <section id="home" class="screen active">
-    <div class="gold-glow"></div>
+<!-- HOME -->
+<section id="home" class="screen active">
+  <div class="container">
+    <div style="font-size:70px;">📖</div>
+    <h1 class="title">THE BIBLE BID</h1>
+    <p class="subtitle">HOW MUCH IS YOUR BIBLE KNOWLEDGE WORTH?</p>
 
-    <div class="home-content">
-      <div class="book-icon">📖</div>
+    <button class="gold-btn" onclick="showScreen('setup')">
+      ▶ START GAME
+    </button>
 
-      <h1 class="title">THE BIBLE BID</h1>
+    <button class="outline-btn" onclick="showScreen('rules')">
+      RULES
+    </button>
 
-      <p class="subtitle">
-        HOW MUCH IS YOUR BIBLE KNOWLEDGE WORTH?
-      </p>
+    <p style="margin-top:50px;color:#7180a5;">
+      THE BIBLE BID • VERSION 1.0
+    </p>
+  </div>
+</section>
 
-      <div class="divider"></div>
+<!-- RULES -->
+<section id="rules" class="screen">
+  <div class="container">
+    <div class="card">
+      <h2 style="color:#e5bd36;font-size:42px;margin-bottom:25px;">
+        GAME RULES
+      </h2>
 
-      <button class="button" onclick="showScreen('setup')">
-        ▶ START GAME
+      <ul class="rules">
+        <li>Two teams compete against each other.</li>
+        <li>Each team begins with <strong>100 coins</strong>.</li>
+        <li>A question is presented to both teams.</li>
+        <li>Teams bid coins based on how confident they are.</li>
+        <li>The team that wins the bid answers the question.</li>
+        <li>A correct answer earns the value of the bid.</li>
+        <li>An incorrect answer loses the value of the bid.</li>
+        <li>Use your Bible knowledge wisely!</li>
+      </ul>
+
+      <button class="gold-btn" onclick="showScreen('home')">
+        ← BACK
       </button>
-
-      <button class="button secondary" onclick="showScreen('rules')">
-        RULES
-      </button>
     </div>
+  </div>
+</section>
 
-    <div class="version">
-      THE BIBLE BID • VERSION 0.1
-    </div>
-  </section>
+<!-- TEAM SETUP -->
+<section id="setup" class="screen">
+  <div class="container">
+    <div class="card">
 
+      <h2 style="font-size:50px;color:#e5bd36;">
+        TEAM SETUP
+      </h2>
 
-  <!-- RULES SCREEN -->
-  <section id="rules" class="screen">
-    <div class="gold-glow"></div>
-
-    <div class="panel">
-
-      <h2 class="section-title">HOW TO PLAY</h2>
-      <p class="section-subtitle">
-        Know the Word. Make your bid. Build your treasure.
-      </p>
-
-      <div class="rule">
-        <div class="rule-icon">🪙</div>
-        <div>
-          <h3>1. Start With 100 Coins</h3>
-          <p>
-            Each team begins the game with 100 Bible Coins.
-          </p>
-        </div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-icon">📖</div>
-        <div>
-          <h3>2. A Question Appears</h3>
-          <p>
-            Each round presents a Bible question with a coin value.
-          </p>
-        </div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-icon">💰</div>
-        <div>
-          <h3>3. Bid For The Question</h3>
-          <p>
-            Both teams secretly choose how many coins they are willing
-            to bid. The highest bidder gets the first chance to answer.
-          </p>
-        </div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-icon">📜</div>
-        <div>
-          <h3>4. Use Your Help Wisely</h3>
-          <p>
-            The winning team may spend coins to use special Bible helps
-            such as Open the Scroll, Light the Lamp, or Search the Scriptures.
-          </p>
-        </div>
-      </div>
-
-      <div class="rule">
-        <div class="rule-icon">🏆</div>
-        <div>
-          <h3>5. Highest Score Wins</h3>
-          <p>
-            After all rounds are complete, the team with the most Bible
-            Coins becomes the champion.
-          </p>
-        </div>
-      </div>
-
-      <div class="center">
-        <button class="button secondary" onclick="showScreen('home')">
-          ← BACK
-        </button>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- TEAM SETUP -->
-  <section id="setup" class="screen">
-    <div class="gold-glow"></div>
-
-    <div class="panel">
-
-      <h2 class="section-title">TEAM SETUP</h2>
-
-      <p class="section-subtitle">
+      <p style="color:#aeb7cf;margin:10px 0 30px;">
         Prepare the two teams for battle.
       </p>
 
-      <div class="teams">
+      <div class="team-grid">
 
         <div class="team-card">
           <h3>🔵 BLUE TEAM</h3>
 
-          <label>TEAM NAME</label>
-          <input id="blueName" type="text" placeholder="Enter team name">
+          <label class="label">TEAM NAME</label>
+          <input id="blueName" placeholder="Enter team name">
 
-          <label>REPRESENTATIVE</label>
-          <input id="blueRep" type="text" placeholder="Enter representative">
+          <label class="label">REPRESENTATIVE</label>
+          <input id="blueRep" placeholder="Enter representative">
         </div>
 
         <div class="team-card">
           <h3>🔴 RED TEAM</h3>
 
-          <label>TEAM NAME</label>
-          <input id="redName" type="text" placeholder="Enter team name">
+          <label class="label">TEAM NAME</label>
+          <input id="redName" placeholder="Enter team name">
 
-          <label>REPRESENTATIVE</label>
-          <input id="redRep" type="text" placeholder="Enter representative">
+          <label class="label">REPRESENTATIVE</label>
+          <input id="redRep" placeholder="Enter representative">
         </div>
 
       </div>
 
-      <div class="center">
-        <button class="button" onclick="startGame()">
-          CONTINUE →
-        </button>
+      <button class="gold-btn" onclick="startGame()">
+        CONTINUE →
+      </button>
 
-        <button class="button secondary" onclick="showScreen('home')">
-          ← BACK
-        </button>
+      <button class="outline-btn" onclick="showScreen('home')">
+        ← BACK
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="game" class="screen">
+  <div class="container">
+
+    <div class="scoreboard">
+
+      <div class="score blue">
+        <div class="score-name" id="blueDisplay">BLUE TEAM</div>
+        <div class="score-number" id="blueScore">100</div>
+        <small>COINS</small>
+      </div>
+
+      <div class="score red">
+        <div class="score-name" id="redDisplay">RED TEAM</div>
+        <div class="score-number" id="redScore">100</div>
+        <small>COINS</small>
       </div>
 
     </div>
-  </section>
 
+    <div class="card">
 
-  <script>
+      <div class="category" id="category">
+        THE LIFE OF JESUS
+      </div>
 
-    function showScreen(screenId) {
+      <div class="question" id="question">
+        Loading question...
+      </div>
 
-      const screens = document.querySelectorAll('.screen');
+      <div class="answers" id="answers"></div>
 
-      screens.forEach(screen => {
-        screen.classList.remove('active');
-      });
+      <div id="message"></div>
 
-      document.getElementById(screenId).classList.add('active');
-    }
+      <button class="gold-btn hidden" id="nextBtn" onclick="nextQuestion()">
+        NEXT QUESTION →
+      </button>
 
+    </div>
 
-    function startGame() {
+  </div>
+</section>
 
-      const blueName =
-        document.getElementById('blueName').value.trim();
+<script>
 
-      const redName =
-        document.getElementById('redName').value.trim();
+let blueScore = 100;
+let redScore = 100;
 
-      if (!blueName || !redName) {
+let currentQuestion = 0;
 
-        alert("Please enter both team names.");
+const questions = [
 
-        return;
-      }
+  {
+    category: "THE LIFE OF JESUS",
+    question: "Where was Jesus born?",
+    answers: [
+      "Jerusalem",
+      "Bethlehem",
+      "Nazareth",
+      "Capernaum"
+    ],
+    correct: 1
+  },
 
-      alert(
-        "Great! The game engine is coming next.\n\n" +
-        blueName + " vs " + redName
-      );
-    }
+  {
+    category: "MIRACLES",
+    question: "What did Jesus turn water into?",
+    answers: [
+      "Oil",
+      "Milk",
+      "Wine",
+      "Honey"
+    ],
+    correct: 2
+  },
 
-  </script>
+  {
+    category: "PARABLES",
+    question: "Which parable tells of a man who helped an injured traveler?",
+    answers: [
+      "The Lost Sheep",
+      "The Good Samaritan",
+      "The Sower",
+      "The Prodigal Son"
+    ],
+    correct: 1
+  },
+
+  {
+    category: "OLD TESTAMENT",
+    question: "Who built the ark?",
+    answers: [
+      "Abraham",
+      "Moses",
+      "Noah",
+      "David"
+    ],
+    correct: 2
+  },
+
+  {
+    category: "NEW TESTAMENT",
+    question: "Who betrayed Jesus?",
+    answers: [
+      "Peter",
+      "John",
+      "Judas Iscariot",
+      "Thomas"
+    ],
+    correct: 2
+  },
+
+  {
+    category: "PROPHETS",
+    question: "Which prophet was swallowed by a great fish?",
+    answers: [
+      "Isaiah",
+      "Jonah",
+      "Elijah",
+      "Jeremiah"
+    ],
+    correct: 1
+  },
+
+  {
+    category: "KINGS",
+    question: "Who was known for his great wisdom?",
+    answers: [
+      "Saul",
+      "David",
+      "Solomon",
+      "Hezekiah"
+    ],
+    correct: 2
+  },
+
+  {
+    category: "SANCTUARY",
+    question: "What was located in the Most Holy Place?",
+    answers: [
+      "The Ark of the Covenant",
+      "The Bronze Altar",
+      "The Laver",
+      "The Table of Shewbread"
+    ],
+    correct: 0
+  }
+
+];
+
+function showScreen(id) {
+
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+}
+
+function startGame() {
+
+  const blueName =
+    document.getElementById('blueName').value.trim();
+
+  const redName =
+    document.getElementById('redName').value.trim();
+
+  if (!blueName || !redName) {
+    alert("Please enter both team names.");
+    return;
+  }
+
+  document.getElementById('blueDisplay').textContent =
+    blueName;
+
+  document.getElementById('redDisplay').textContent =
+    redName;
+
+  blueScore = 100;
+  redScore = 100;
+  currentQuestion = 0;
+
+  updateScores();
+  loadQuestion();
+
+  showScreen('game');
+}
+
+function updateScores() {
+
+  document.getElementById('blueScore').textContent =
+    blueScore;
+
+  document.getElementById('redScore').textContent =
+    redScore;
+}
+
+function loadQuestion() {
+
+  const q = questions[currentQuestion];
+
+  document.getElementById('category').textContent =
+    q.category;
+
+  document.getElementById('question').textContent =
+    q.question;
+
+  const answers =
+    document.getElementById('answers');
+
+  answers.innerHTML = "";
+
+  q.answers.forEach((answer, index) => {
+
+    const button = document.createElement('button');
+
+    button.className = "answer";
+
+    button.textContent =
+      String.fromCharCode(65 + index) + ". " + answer;
+
+    button.onclick = () =>
+      checkAnswer(button, index);
+
+    answers.appendChild(button);
+  });
+
+  document.getElementById('message').textContent = "";
+
+  document.getElementById('nextBtn')
+    .classList.add('hidden');
+}
+
+function checkAnswer(button, selected) {
+
+  const q = questions[currentQuestion];
+
+  document.querySelectorAll('.answer')
+    .forEach(btn => btn.disabled = true);
+
+  if (selected === q.correct) {
+
+    button.classList.add('correct');
+
+    document.getElementById('message').textContent =
+      "✓ CORRECT!";
+
+    blueScore += 10;
+
+  } else {
+
+    button.classList.add('wrong');
+
+    document.querySelectorAll('.answer')
+      [q.correct].classList.add('correct');
+
+    document.getElementById('message').textContent =
+      "✗ INCORRECT!";
+
+    redScore += 10;
+  }
+
+  updateScores();
+
+  document.getElementById('nextBtn')
+    .classList.remove('hidden');
+}
+
+function nextQuestion() {
+
+  currentQuestion++;
+
+  if (currentQuestion >= questions.length) {
+
+    alert(
+      "GAME COMPLETE!\n\n" +
+      document.getElementById('blueDisplay').textContent +
+      ": " + blueScore + " coins\n" +
+      document.getElementById('redDisplay').textContent +
+      ": " + redScore + " coins"
+    );
+
+    showScreen('home');
+    return;
+  }
+
+  loadQuestion();
+}
+
+</script>
 
 </body>
 </html>
