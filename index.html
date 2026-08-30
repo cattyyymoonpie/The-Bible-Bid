@@ -4,599 +4,436 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Bible Bid</title>
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap');
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at center, #17274b 0%, #0b1530 48%, #050b1c 100%);
-  color: white;
-  font-family: 'Poppins', sans-serif;
-}
-
-.screen {
-  min-height: 100vh;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 30px;
-}
-
-.screen.active {
-  display: flex;
-}
-
-.container {
-  width: min(1100px, 100%);
-  text-align: center;
-}
-
-h1, h2, h3 {
-  font-family: 'Cinzel', serif;
-}
-
-.gold {
-  color: #e5bd36;
-}
-
-.title {
-  font-size: clamp(48px, 8vw, 100px);
-  color: #e5bd36;
-  letter-spacing: 5px;
-  text-shadow: 0 0 25px rgba(229,189,54,.35);
-}
-
-.subtitle {
-  margin: 20px 0 40px;
-  color: #d8dce7;
-  letter-spacing: 3px;
-}
-
-.card {
-  background: rgba(10,22,48,.94);
-  border: 1px solid rgba(229,189,54,.35);
-  border-radius: 18px;
-  padding: 40px;
-  box-shadow: 0 20px 70px rgba(0,0,0,.45);
-}
-
-button {
-  font-family: 'Poppins', sans-serif;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-.gold-btn {
-  background: linear-gradient(135deg,#e5bd36,#ad8214);
-  color: #07112b;
-  border: none;
-  border-radius: 9px;
-  padding: 16px 35px;
-  font-weight: 700;
-  font-size: 16px;
-  margin: 8px;
-}
-
-.outline-btn {
-  background: transparent;
-  color: #e5bd36;
-  border: 1px solid #e5bd36;
-  border-radius: 9px;
-  padding: 15px 32px;
-  font-weight: 600;
-  font-size: 16px;
-  margin: 8px;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  margin: 8px 0 18px;
-  background: #070e22;
-  border: 1px solid #384663;
-  border-radius: 8px;
-  color: white;
-  font-size: 16px;
-}
-
-label {
-  display: block;
-  text-align: left;
-  color: #aab5cf;
-  font-size: 12px;
-}
-
-.team-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-  margin: 30px 0;
-}
-
-.team {
-  background: rgba(255,255,255,.03);
-  border: 1px solid #35425f;
-  border-radius: 14px;
-  padding: 25px;
-}
-
-.team h3 {
-  color: #e5bd36;
-  margin-bottom: 20px;
-}
-
-.scoreboard {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-bottom: 25px;
-}
-
-.score {
-  padding: 18px;
-  border-radius: 12px;
-  background: #101d3c;
-}
-
-.blue {
-  border-top: 4px solid #2196f3;
-}
-
-.red {
-  border-top: 4px solid #f44336;
-}
-
-.score-name {
-  font-weight: 600;
-}
-
-.score-number {
-  font-size: 38px;
-  color: #e5bd36;
-  font-weight: 700;
-}
-
-.category {
-  font-size: 15px;
-  letter-spacing: 4px;
-  color: #e5bd36;
-  margin-bottom: 12px;
-}
-
-.bid-number {
-  font-family: 'Cinzel', serif;
-  font-size: 70px;
-  color: #e5bd36;
-  margin: 15px 0;
-}
-
-.turn {
-  font-size: 20px;
-  margin-bottom: 15px;
-}
-
-.question {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(25px,4vw,40px);
-  line-height: 1.4;
-  margin: 25px auto;
-  max-width: 900px;
-}
-
-.choice-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin-top: 25px;
-}
-
-.choice {
-  background: #101f41;
-  border: 1px solid #3b4b6d;
-  color: white;
-  padding: 18px;
-  border-radius: 10px;
-  font-size: 17px;
-}
-
-.choice:hover {
-  border-color: #e5bd36;
-}
-
-.message {
-  font-size: 22px;
-  margin: 20px;
-  font-weight: 600;
-}
-
-.timer-label {
-  color: #aeb8d0;
-  letter-spacing: 3px;
-  font-size: 13px;
-  margin-top: 10px;
-}
-
-.timer {
-  font-family: 'Cinzel', serif;
-  font-size: 72px;
-  color: #e5bd36;
-  font-weight: 700;
-  line-height: 1;
-  margin: 10px 0 20px;
-}
-
-.steal-title {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(38px,6vw,60px);
-  color: #e5bd36;
-  margin: 10px 0 20px;
-}
-
-.steal-price {
-  font-family: 'Cinzel', serif;
-  font-size: 48px;
-  margin: 15px;
-}
-
-.result-title {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(40px,6vw,65px);
-  color: #e5bd36;
-  margin: 15px 0;
-}
-
-.result-answer {
-  font-family: 'Cinzel', serif;
-  font-size: 38px;
-  margin: 20px;
-}
-
-.coin-change {
-  font-size: 32px;
-  color: #e5bd36;
-  font-weight: 700;
-  margin: 20px;
-}
-
-.new-total {
-  font-size: 24px;
-  margin: 10px;
-}
-
-.hidden {
-  display: none !important;
-}
-
-@media(max-width:700px) {
-  .team-grid,
-  .scoreboard,
-  .choice-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .card {
-    padding: 25px;
-  }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at center,#17274b 0%,#0b1530 48%,#050b1c 100%);color:white;font-family:Poppins,sans-serif}
+.screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:30px}.screen.active{display:flex}
+.container{width:min(1100px,100%);text-align:center}h1,h2,h3{font-family:Cinzel,serif}.gold{color:#e5bd36}
+.title{font-size:clamp(48px,8vw,100px);color:#e5bd36;letter-spacing:5px;text-shadow:0 0 25px rgba(229,189,54,.35)}
+.subtitle{margin:20px 0 40px;color:#d8dce7;letter-spacing:3px}
+.card{background:rgba(10,22,48,.94);border:1px solid rgba(229,189,54,.35);border-radius:18px;padding:40px;box-shadow:0 20px 70px rgba(0,0,0,.45)}
+button{font-family:Poppins,sans-serif;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.gold-btn{background:linear-gradient(135deg,#e5bd36,#ad8214);color:#07112b;border:none;border-radius:9px;padding:16px 35px;font-weight:700;font-size:16px;margin:8px}
+.outline-btn{background:transparent;color:#e5bd36;border:1px solid #e5bd36;border-radius:9px;padding:15px 32px;font-weight:600;font-size:16px;margin:8px}
+input{width:100%;padding:14px;margin:8px 0 18px;background:#070e22;border:1px solid #384663;border-radius:8px;color:white;font-size:16px}
+label{display:block;text-align:left;color:#aab5cf;font-size:12px}
+.team-grid,.scoreboard,.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}.team-grid{margin:30px 0}.team{background:rgba(255,255,255,.03);border:1px solid #35425f;border-radius:14px;padding:25px}.team h3{color:#e5bd36;margin-bottom:20px}
+.scoreboard{gap:20px;margin-bottom:25px}.score{padding:18px;border-radius:12px;background:#101d3c}.blue{border-top:4px solid #2196f3}.red{border-top:4px solid #f44336}
+.score-name{font-weight:600}.score-number{font-size:38px;color:#e5bd36;font-weight:700}
+.category{font-size:15px;letter-spacing:4px;color:#e5bd36;margin-bottom:12px}.bid-number{font-family:Cinzel,serif;font-size:70px;color:#e5bd36;margin:15px 0}.turn{font-size:20px;margin-bottom:15px}
+.question{font-family:Cinzel,serif;font-size:clamp(25px,4vw,40px);line-height:1.4;margin:25px auto;max-width:900px}
+.choice-grid{gap:15px;margin-top:25px}.choice{background:#101f41;border:1px solid #3b4b6d;color:white;padding:18px;border-radius:10px;font-size:17px}.choice:hover{border-color:#e5bd36}
+.message{font-size:22px;margin:20px;font-weight:600}.timer-label{color:#aeb8d0;letter-spacing:3px;font-size:13px;margin-top:10px}
+.timer{font-family:Cinzel,serif;font-size:72px;color:#e5bd36;font-weight:700;line-height:1;margin:10px 0 20px}
+.steal-title{font-family:Cinzel,serif;font-size:clamp(38px,6vw,60px);color:#e5bd36;margin:10px 0 20px}.steal-price{font-family:Cinzel,serif;font-size:48px;margin:15px}
+.result-title{font-family:Cinzel,serif;font-size:clamp(40px,6vw,65px);color:#e5bd36;margin:15px 0}.result-answer{font-family:Cinzel,serif;font-size:38px;margin:20px}
+.coin-change{font-size:32px;color:#e5bd36;font-weight:700;margin:20px}.new-total{font-size:24px;margin:10px}.hidden{display:none!important}
+@media(max-width:700px){.team-grid,.scoreboard,.choice-grid{grid-template-columns:1fr}.card{padding:25px}}
 </style>
 </head>
-
 <body>
 
-<section id="home" class="screen active">
-  <div class="container">
-    <h1 class="title">THE BIBLE BID</h1>
-
-    <p class="subtitle">
-      HOW MUCH IS YOUR BIBLE KNOWLEDGE WORTH?
-    </p>
-
-    <button class="gold-btn" onclick="show('setup')">
-      START GAME
-    </button>
-
-    <button class="outline-btn" onclick="show('rules')">
-      RULES
-    </button>
-  </div>
-</section>
-
-<section id="rules" class="screen">
-  <div class="container">
-    <div class="card">
-
-      <h2 class="gold" style="font-size:42px;margin-bottom:25px;">
-        HOW TO PLAY
-      </h2>
-
-      <p style="line-height:1.9;color:#d5dbea;">
-
-        Each team begins with <strong>100 coins</strong>.<br><br>
-
-        Bidding is done <strong>BY TEAM</strong>.<br><br>
-
-        Teams take turns raising the bid by
-        <strong>10 coins</strong>.<br><br>
-
-        A team may <strong>RAISE</strong> or <strong>PASS</strong>.<br><br>
-
-        The highest bidder wins the opportunity to answer.<br><br>
-
-        The winning team sends <strong>ONE REPRESENTATIVE</strong>
-        to answer.<br><br>
-
-        The representative has
-        <strong>15 seconds</strong> to answer.<br><br>
-
-        <strong>MULTIPLE CHOICE</strong> costs 20 coins.<br><br>
-
-        <strong>CALL A FRIEND</strong> costs 30 coins and adds
-        <strong>10 extra seconds</strong> for team discussion.<br><br>
-
-        If the answer is correct, the winning team receives
-        the amount of the winning bid.<br><br>
-
-        If the answer is wrong or time expires,
-        the winning team loses the amount of the winning bid.<br><br>
-
-        The other team then receives a
-        <strong>10-second STEAL opportunity</strong>.<br><br>
-
-        The steal price is the winning bid
-        <strong>minus 5 coins</strong>.<br><br>
-
-        If the steal is correct, the stealing team receives
-        the steal price without paying it.<br><br>
-
-        If the steal is wrong, the stealing team loses
-        the steal price.<br><br>
-
-        If the other team passes or time expires,
-        the correct answer is revealed.
-      </p>
-
-      <button class="outline-btn" onclick="show('home')">
-        BACK
-      </button>
-
-    </div>
-  </div>
-</section>
-
-<section id="setup" class="screen">
-  <div class="container">
-    <div class="card">
-
-      <h2 class="gold" style="font-size:45px;">
-        TEAM SETUP
-      </h2>
-
-      <div class="team-grid">
-
-        <div class="team">
-          <h3>BLUE TEAM</h3>
-
-          <label>TEAM NAME</label>
-          <input id="blueName" placeholder="Enter team name">
-
-          <label>REPRESENTATIVE</label>
-          <input id="blueRep" placeholder="Enter representative">
-        </div>
-
-        <div class="team">
-          <h3>RED TEAM</h3>
-
-          <label>TEAM NAME</label>
-          <input id="redName" placeholder="Enter team name">
-
-          <label>REPRESENTATIVE</label>
-          <input id="redRep" placeholder="Enter representative">
-        </div>
-
-      </div>
-
-      <button class="gold-btn" onclick="beginGame()">
-        CONTINUE
-      </button>
-
-    </div>
-  </div>
-</section>
-
-<section id="categoryScreen" class="screen">
-  <div class="container">
-
-    <div class="scoreboard">
-
-      <div class="score blue">
-        <div class="score-name" id="categoryBlueName">BLUE TEAM</div>
-        <div class="score-number" id="categoryBlueScore">100</div>
-        COINS
-      </div>
-
-      <div class="score red">
-        <div class="score-name" id="categoryRedName">RED TEAM</div>
-        <div class="score-number" id="categoryRedScore">100</div>
-        COINS
-      </div>
-
-    </div>
-
-    <div class="card">
-
-      <div class="category" id="roundLabel">
-        ROUND 1
-      </div>
-
-      <h2 class="gold" id="categoryTitle" style="font-size:55px;">
-        BIBLE CHARACTERS
-      </h2>
-
-      <p id="categoryDescription" style="margin:25px;color:#c8cede;">
-        The bidding will begin.
-      </p>
-
-      <button class="gold-btn" onclick="startBidding()">
-        START BIDDING
-      </button>
-
-    </div>
-
-  </div>
-</section>
-
-<section id="bidding" class="screen">
-  <div class="container">
-
-    <div class="scoreboard">
-
-      <div class="score blue">
-        <div class="score-name" id="blueDisplay">BLUE TEAM</div>
-        <div class="score-number" id="blueScore">100</div>
-        COINS
-      </div>
-
-      <div class="score red">
-        <div class="score-name" id="redDisplay">RED TEAM</div>
-        <div class="score-number" id="redScore">100</div>
-        COINS
-      </div>
-
-    </div>
-
-    <div class="card">
-
-      <div class="category" id="bidCategory">
-        BIBLE CHARACTERS
-      </div>
-
-      <div class="turn" id="turnText">
-        BLUE TEAM — MAKE YOUR BID
-      </div>
-
-      <div class="bid-number" id="currentBid">
-        0
-      </div>
-
-      <p>COINS</p>
-
-      <button class="gold-btn" onclick="raiseBid()">
-        RAISE
-      </button>
-
-      <button class="outline-btn" onclick="passBid()">
-        PASS
-      </button>
-
-      <p id="bidMessage" class="message"></p>
-
-    </div>
-
-  </div>
-</section>
-
-<section id="questionScreen" class="screen">
-  <div class="container">
-
-    <div class="scoreboard">
-
-      <div class="score blue">
-        <div class="score-name" id="qBlueName">BLUE</div>
-        <div class="score-number" id="qBlueScore">100</div>
-      </div>
-
-      <div class="score red">
-        <div class="score-name" id="qRedName">RED</div>
-        <div class="score-number" id="qRedScore">100</div>
-      </div>
-
-    </div>
-
-    <div class="card">
-
-      <div class="category" id="questionCategory">
-        BIBLE CHARACTERS
-      </div>
-
-      <p id="winnerText" class="message"></p>
-
-      <div class="timer-label">
-        TIME REMAINING
-      </div>
-
-      <div class="timer" id="normalTimer">
-        15
-      </div>
-
-      <div class="question" id="questionText">
-        Who built the ark according to God's command?
-      </div>
-
-      <div id="normalAnswer">
-
-        <button class="gold-btn" onclick="showChoices()">
-          MULTIPLE CHOICE
-          <br>
-          <small>20 COINS</small>
-        </button>
-
-        <button class="gold-btn" onclick="callFriend()">
-          CALL A FRIEND
-          <br>
-          <small>30 COINS</small>
-        </button>
-
-        <button class="outline-btn" onclick="correctAnswer()">
-          ANSWER CORRECTLY
-        </button>
-
-        <button class="outline-btn" onclick="wrongAnswer()">
-          ANSWER INCORRECTLY
-        </button>
-
-      </div>
-
-      <div id="choices" class="hidden">
-
-        <p style="color:#aeb8d0;margin-bottom:15px;">
-          Choose your answer:
-        </p>
-
-        <div class="choice-grid">
-
-          <button class="choice" onclick="selectChoice(0)">
-            A. Abraham
-          </button>
-
-          <button class="choice" onclick="selectChoice(1)">
-            B. Moses
-          </button>
-
-          <button class="choice" onclick="selectChoice(2)">
-            C. Noah
-          </button>
-
-          <button class="choice" onclick="selectChoice(3)">
-            D. David
-          </button>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-</section>
+<section id="home" class="screen active"><div class="container">
+<h1 class="title">THE BIBLE BID</h1><p class="subtitle">HOW MUCH IS YOUR BIBLE KNOWLEDGE WORTH?</p>
+<button class="gold-btn" onclick="show('setup')">START GAME</button><button class="outline-btn" onclick="show('rules')">RULES</button>
+</div></section>
+
+<section id="rules" class="screen"><div class="container"><div class="card">
+<h2 class="gold" style="font-size:42px;margin-bottom:25px">HOW TO PLAY</h2>
+<p style="line-height:1.9;color:#d5dbea">
+Each team begins with <strong>100 coins</strong>.<br><br>
+Bidding is done <strong>BY TEAM</strong>.<br><br>
+Teams take turns raising the bid by <strong>10 coins</strong>.<br><br>
+A team may <strong>RAISE</strong> or <strong>PASS</strong>.<br><br>
+The highest bidder wins the opportunity to answer.<br><br>
+The winning team sends <strong>ONE REPRESENTATIVE</strong> to answer.<br><br>
+The representative has <strong>15 seconds</strong> to answer.<br><br>
+<strong>MULTIPLE CHOICE</strong> costs 20 coins.<br><br>
+<strong>CALL A FRIEND</strong> costs 30 coins and gives an additional <strong>10 seconds</strong> for team discussion.<br><br>
+If the answer is correct, the winning team receives the <strong>winning bid</strong>.<br><br>
+If the answer is wrong or time expires, the winning team loses the <strong>winning bid</strong>.<br><br>
+The other team receives a <strong>10-second STEAL opportunity</strong>.<br><br>
+The steal price is the winning bid <strong>minus 5 coins</strong>.<br><br>
+If the steal is correct, the stealing team receives the <strong>steal price</strong> with no deduction.<br><br>
+If the steal is wrong or time expires, the stealing team loses the <strong>steal price</strong>.<br><br>
+If the other team passes, the correct answer is revealed.
+</p><button class="outline-btn" onclick="show('home')">BACK</button>
+</div></div></section>
+
+<section id="setup" class="screen"><div class="container"><div class="card">
+<h2 class="gold" style="font-size:45px">TEAM SETUP</h2>
+<div class="team-grid">
+<div class="team"><h3>BLUE TEAM</h3><label>TEAM NAME</label><input id="blueName" placeholder="Enter team name"><label>REPRESENTATIVE</label><input id="blueRep" placeholder="Enter representative"></div>
+<div class="team"><h3>RED TEAM</h3><label>TEAM NAME</label><input id="redName" placeholder="Enter team name"><label>REPRESENTATIVE</label><input id="redRep" placeholder="Enter representative"></div>
+</div><button class="gold-btn" onclick="beginGame()">CONTINUE</button>
+</div></div></section>
+
+<section id="categoryScreen" class="screen"><div class="container">
+<div class="scoreboard"><div class="score blue"><div class="score-name" id="categoryBlueName">BLUE TEAM</div><div class="score-number" id="categoryBlueScore">100</div>COINS</div>
+<div class="score red"><div class="score-name" id="categoryRedName">RED TEAM</div><div class="score-number" id="categoryRedScore">100</div>COINS</div></div>
+<div class="card"><div class="category" id="roundLabel">ROUND 1</div><h2 class="gold" style="font-size:55px" id="categoryTitle">CATEGORY</h2>
+<p style="margin:25px;color:#c8cede">The category has been selected. The bidding will begin.</p><button class="gold-btn" onclick="startBidding()">START BIDDING</button></div>
+</div></section>
+
+<section id="bidding" class="screen"><div class="container">
+<div class="scoreboard"><div class="score blue"><div class="score-name" id="blueDisplay">BLUE TEAM</div><div class="score-number" id="blueScore">100</div>COINS</div>
+<div class="score red"><div class="score-name" id="redDisplay">RED TEAM</div><div class="score-number" id="redScore">100</div>COINS</div></div>
+<div class="card"><div class="category" id="bidCategory">CATEGORY</div><div class="turn" id="turnText">BLUE TEAM — MAKE YOUR BID</div><div class="bid-number" id="currentBid">0</div><p>COINS</p>
+<button class="gold-btn" onclick="raiseBid()">RAISE</button><button class="outline-btn" onclick="passBid()">PASS</button><p id="bidMessage" class="message"></p></div>
+</div></section>
+
+<section id="questionScreen" class="screen"><div class="container">
+<div class="scoreboard"><div class="score blue"><div class="score-name" id="qBlueName">BLUE</div><div class="score-number" id="qBlueScore">100</div></div>
+<div class="score red"><div class="score-name" id="qRedName">RED</div><div class="score-number" id="qRedScore">100</div></div></div>
+<div class="card"><div class="category" id="questionCategory">CATEGORY</div><div id="difficultyLabel" style="color:#aeb8d0;letter-spacing:2px">DIFFICULTY</div>
+<p id="winnerText" class="message"></p><div class="timer-label">TIME REMAINING</div><div class="timer" id="normalTimer">15</div>
+<div class="question" id="questionText"></div><div id="normalAnswer">
+<button class="gold-btn" onclick="showChoices()">MULTIPLE CHOICE<br><small>20 COINS</small></button>
+<button class="gold-btn" onclick="callFriend()">CALL A FRIEND<br><small>30 COINS + 10 SEC</small></button>
+<button class="outline-btn" onclick="correctAnswer()">ANSWER CORRECTLY</button>
+<button class="outline-btn" onclick="wrongAnswer()">ANSWER INCORRECTLY</button></div>
+<div id="choices" class="hidden"><p style="color:#aeb8d0;margin-bottom:15px">Choose your answer:</p><div class="choice-grid">
+<button class="choice" onclick="selectChoice(0)" id="choice0"></button><button class="choice" onclick="selectChoice(1)" id="choice1"></button>
+<button class="choice" onclick="selectChoice(2)" id="choice2"></button><button class="choice" onclick="selectChoice(3)" id="choice3"></button>
+</div></div></div></div></section>
+
+<section id="friendScreen" class="screen"><div class="container"><div class="card">
+<div class="category">CALL A FRIEND</div><h2 class="gold" style="font-size:45px">TEAM DISCUSSION</h2><div class="timer-label">EXTRA TIME</div><div class="timer" id="friendTimer">10</div>
+<p style="margin:25px;color:#c8cede">Discuss the question with your teammate.</p><p style="color:#aeb8d0">When the timer ends, return to the question and give your final answer.</p>
+</div></div></section>
+
+<section id="stealScreen" class="screen"><div class="container">
+<div class="scoreboard"><div class="score blue"><div class="score-name" id="stealBlueName">BLUE</div><div class="score-number" id="stealBlueScore">100</div></div>
+<div class="score red"><div class="score-name" id="stealRedName">RED</div><div class="score-number" id="stealRedScore">100</div></div></div>
+<div class="card"><div class="category">STEAL OPPORTUNITY</div><h2 class="steal-title">STEAL</h2><p id="stealTeamText" class="message">RED TEAM</p>
+<div class="timer-label">TIME REMAINING</div><div class="timer" id="stealTimer">10</div><div class="steal-price" id="stealPrice">5 COINS</div>
+<button class="gold-btn onclick-fix" onclick="startSteal()">STEAL</button><button class="outline-btn" onclick="passSteal()">PASS</button></div>
+</div></section>
+
+<section id="stealQuestionScreen" class="screen"><div class="container"><div class="card">
+<div class="category">STEAL ANSWER</div><h2 class="steal-title">ANSWER NOW</h2><div class="timer-label">TIME REMAINING</div><div class="timer" id="stealAnswerTimer">10</div>
+<div class="question" id="stealQuestionText"></div><button class="gold-btn" onclick="successfulSteal()">CORRECT</button><button class="outline-btn" onclick="failedSteal()">INCORRECT</button>
+</div></div></section>
+
+<section id="resultScreen" class="screen"><div class="container"><div class="card">
+<div id="resultTitle" class="result-title">CORRECT!</div><div id="resultAnswer" class="result-answer">ANSWER</div><p id="resultReference" style="color:#aeb8d0">REFERENCE</p>
+<div id="coinChange" class="coin-change">+30 COINS</div><div id="newTotal" class="new-total">Team Total: 130 Coins</div>
+<button class="gold-btn" onclick="nextRound()">NEXT ROUND</button>
+</div></div></section>
+
+<script>
+const questions = [
+/* LIFE OF JESUS */
+["The Life of Jesus","Easy","He was born in Bethlehem and raised in Nazareth. Who is He?",["John the Baptist","Jesus Christ","Peter","Moses"],1,"Matthew 2:1; Luke 2:4-7"],
+["The Life of Jesus","Easy","Who baptized Jesus in the Jordan River?",["Peter","Andrew","John the Baptist","James"],2,"Matthew 3:13-16"],
+["The Life of Jesus","Easy","How many apostles did Jesus choose?",["7","10","12","40"],2,"Matthew 10:1-4"],
+["The Life of Jesus","Easy","At Cana, what did Jesus turn into wine?",["Milk","Water","Oil","Blood"],1,"John 2:1-11"],
+["The Life of Jesus","Easy","Who tempted Jesus in the wilderness?",["Herod","Satan","Pilate","Caiaphas"],1,"Matthew 4:1-11"],
+["The Life of Jesus","Medium","What kind of tree did Zacchaeus climb to see Jesus?",["Olive","Sycomore","Fig","Cedar"],1,"Luke 19:1-4"],
+["The Life of Jesus","Medium","What did Peter call Jesus when Jesus asked, \"Whom say ye that I am?\"",["Son of David","King of Israel","The Christ, the Son of the living God","Prophet of Nazareth"],2,"Matthew 16:13-16"],
+["The Life of Jesus","Medium","Who appeared with Jesus at the Transfiguration?",["Abraham & David","Moses & Elijah","Isaiah & Jeremiah","Samuel & Daniel"],1,"Matthew 17:1-3"],
+["The Life of Jesus","Medium","What was the name of the servant whose ear Peter cut off?",["Malchus","Matthias","Marcus","Manaen"],0,"John 18:10"],
+["The Life of Jesus","Medium","From which Old Testament book did Jesus quote when Satan tempted Him to turn stones into bread?",["Isaiah","Psalms","Deuteronomy","Genesis"],2,"Matthew 4:3-4; Deuteronomy 8:3"],
+["The Life of Jesus","Hard","Which disciple did Jesus entrust His mother to at the cross?",["Peter","James","John","Andrew"],2,"John 19:26-27"],
+["The Life of Jesus","Hard","What did Philip tell Nathanael they had found?",["Elijah","Him of whom Moses and the prophets wrote","The promised king","The Messiah from Bethlehem"],1,"John 1:45"],
+["The Life of Jesus","Hard","What was Jesus doing in the temple when He was twelve years old?",["Praying","Teaching priests","Sitting among the doctors, hearing and asking questions","Reading Isaiah"],2,"Luke 2:46-47"],
+["The Life of Jesus","Hard","In how many languages was the inscription above Jesus' cross written?",["2","3","4","7"],1,"John 19:19-20"],
+["The Life of Jesus","Hard","What did Jesus explain to the two disciples on the road to Emmaus?",["Prophecy only","The Scriptures concerning Himself","The future","The Ten Commandments"],1,"Luke 24:13-27"],
+
+/* MIRACLES */
+["Miracles","Easy","What did Jesus multiply to feed the five thousand?",["Bread and fish","Grapes and bread","Fish and water","Manna and quail"],0,"Matthew 14:17-21"],
+["Miracles","Easy","What happened when Jesus commanded the storm to stop?",["Rain increased","Wind and sea became calm","Boat sank","Disciples escaped"],1,"Matthew 8:23-27"],
+["Miracles","Easy","What did Jesus restore to the man born blind?",["Hearing","Speech","Sight","Strength"],2,"John 9:1-7"],
+["Miracles","Easy","How long had Lazarus been in the grave when Jesus raised him?",["1 day","2 days","3 days","4 days"],3,"John 11:39-44"],
+["Miracles","Easy","How many of the ten lepers returned to thank Jesus?",["1","5","9","10"],0,"Luke 17:12-19"],
+["Miracles","Medium","In Bethsaida, what did the blind man initially see after Jesus touched his eyes?",["Angels","Men as trees, walking","Shadows","The disciples"],1,"Mark 8:22-25"],
+["Miracles","Medium","What happened to the net after the miraculous catch of fish?",["Sank","Broke","Disappeared","Filled with water"],1,"Luke 5:4-6"],
+["Miracles","Medium","What did Jesus say to the man lowered through the roof before healing him?",["Rise and walk","Your faith made you whole","Thy sins be forgiven thee","Show yourself to the priest"],2,"Mark 2:3-12"],
+["Miracles","Medium","What words did Jesus speak when raising Jairus' daughter?",["Eli, Eli","Talitha cumi","Abba, Father","Ephphatha"],1,"Mark 5:41"],
+["Miracles","Medium","What word did Jesus speak when healing the deaf man with a speech impediment?",["Hosanna","Ephphatha","Talitha","Maranatha"],1,"Mark 7:32-35"],
+["Miracles","Hard","Whose ear did Jesus heal after it was cut off during His arrest?",["Caiaphas'","Malchus'","Pilate's","Herod's"],1,"Luke 22:50-51; John 18:10"],
+["Miracles","Hard","How many baskets of leftovers were gathered after feeding the four thousand?",["5","7","12","14"],1,"Matthew 15:32-38"],
+["Miracles","Hard","How many baskets of fragments were gathered after feeding the five thousand?",["5","7","10","12"],3,"Matthew 14:20"],
+["Miracles","Hard","Where did Jesus tell the ten lepers to go after healing them?",["Jerusalem","Temple","To the priests","Galilee"],2,"Luke 17:14"],
+["Miracles","Hard","How many stone waterpots were at the wedding in Cana?",["4","5","6","12"],2,"John 2:6-8"],
+
+/* PARABLES */
+["Parables","Easy","Who helped the wounded man in the Good Samaritan?",["Priest","Levite","Samaritan","Pharisee"],2,"Luke 10:30-37"],
+["Parables","Easy","How many sheep did the shepherd leave while searching for the lost one?",["10","50","90","99"],3,"Luke 15:4"],
+["Parables","Easy","What did the sower sow?",["Wheat","Seed","Grain","Corn"],1,"Matthew 13:3-8"],
+["Parables","Easy","What did the prodigal son ask his father for?",["House","Inheritance","Servant","Land"],1,"Luke 15:11-12"],
+["Parables","Easy","What happened to the house built upon the rock?",["Fell","Burned","Stood","Moved"],2,"Matthew 7:24-25"],
+["Parables","Medium","What did the five wise virgins take that the foolish virgins did not?",["Extra lamps","Extra oil","Extra food","Extra garments"],1,"Matthew 25:1-13"],
+["Parables","Medium","What did the servant with one talent do with it?",["Spent it","Gave it away","Buried it","Lost it"],2,"Matthew 25:18"],
+["Parables","Medium","How many talents did the first servant receive?",["1","2","5","10"],2,"Matthew 25:14-15"],
+["Parables","Medium","What did the man who found the hidden treasure do?",["Hid it","Sold all he had and bought the field","Told the king","Gave it away"],1,"Matthew 13:44"],
+["Parables","Medium","How much did the unforgiving servant owe his lord?",["100 pence","500 talents","1,000 talents","10,000 talents"],3,"Matthew 18:24"],
+["Parables","Hard","What happened to the man without a wedding garment?",["Forgiven","Given another garment","Cast into outer darkness","Sent home"],2,"Matthew 22:11-13"],
+["Parables","Hard","What did the workers hired at the eleventh hour receive?",["Half penny","Penny","Two pennies","Nothing"],1,"Matthew 20:6-10"],
+["Parables","Hard","Who sowed the tares?",["Husbandman","Servants","Enemy","Reapers"],2,"Matthew 13:24-28"],
+["Parables","Hard","What did the rich fool plan to do with his barns?",["Sell crops","Give crops away","Pull down barns and build greater ones","Build a temple"],2,"Luke 12:16-21"],
+["Parables","Hard","How many years had the owner sought fruit from the barren fig tree?",["1","2","3","7"],2,"Luke 13:6-9"],
+
+/* OLD TESTAMENT */
+["Old Testament","Easy","Who was the first man?",["Noah","Adam","Seth","Abel"],1,"Genesis 2:7"],
+["Old Testament","Easy","Who built the ark?",["Abraham","Moses","Noah","Lot"],2,"Genesis 6:14"],
+["Old Testament","Easy","Who was Abraham's promised son?",["Ishmael","Isaac","Jacob","Esau"],1,"Genesis 21:1-3"],
+["Old Testament","Easy","Who led Israel out of Egypt?",["Joshua","Aaron","Moses","Caleb"],2,"Exodus 3:10"],
+["Old Testament","Easy","What sea did Israel cross after leaving Egypt?",["Jordan","Red Sea","Dead Sea","Galilee"],1,"Exodus 14:21-22"],
+["Old Testament","Medium","Which judge was a left-handed Benjamite who delivered Israel from Moab?",["Gideon","Ehud","Othniel","Shamgar"],1,"Judges 3:15-21"],
+["Old Testament","Medium","Which three men led Korah's rebellion?",["Korah, Dathan, Abiram","Moses, Aaron, Korah","Dathan, Aaron, Joshua","Abiram, Caleb, Korah"],0,"Numbers 16:1-3"],
+["Old Testament","Medium","Which prophet was fed by ravens at Brook Cherith?",["Elisha","Elijah","Samuel","Nathan"],1,"1 Kings 17:2-6"],
+["Old Testament","Medium","Which woman hid Israel's spies in Jericho?",["Ruth","Rahab","Deborah","Abigail"],1,"Joshua 2:1-6"],
+["Old Testament","Medium","What did Moses lift up in the wilderness so the bitten Israelites could live?",["Golden calf","Brass serpent","Staff","Ark"],1,"Numbers 21:8-9"],
+["Old Testament","Hard","Which priest discovered the Book of the Law during Josiah's reign?",["Abiathar","Hilkiah","Zadok","Eli"],1,"2 Kings 22:8"],
+["Old Testament","Hard","Which prophet was commanded to marry Gomer?",["Hosea","Joel","Amos","Micah"],0,"Hosea 1:2-3"],
+["Old Testament","Hard","Who touched the Ark when the oxen shook it and died?",["Uzzah","Ahio","Obed-edom","Abinadab"],0,"2 Samuel 6:6-7"],
+["Old Testament","Hard","Which judge made a vow involving his daughter?",["Samson","Jephthah","Gideon","Barak"],1,"Judges 11:30-40"],
+["Old Testament","Hard","Which king showed Babylonian visitors all his treasures?",["Josiah","Hezekiah","Manasseh","Jehoiakim"],1,"2 Kings 20:12-18"],
+
+/* NEW TESTAMENT */
+["New Testament","Easy","Who betrayed Jesus?",["Peter","Judas Iscariot","Thomas","Matthew"],1,"Matthew 26:14-16"],
+["New Testament","Easy","Who denied Jesus three times?",["John","James","Peter","Andrew"],2,"Matthew 26:69-75"],
+["New Testament","Easy","Who was the first Christian martyr recorded in Acts?",["Stephen","James","Philip","Barnabas"],0,"Acts 7:54-60"],
+["New Testament","Easy","Who wrote Acts?",["Peter","Paul","Luke","John"],2,"Acts 1:1-2"],
+["New Testament","Easy","On what day did Jesus rise?",["Friday","Sabbath","First day of the week","Fourth day"],2,"Luke 24:1-7"],
+["New Testament","Medium","Which disciple was called Didymus?",["Thomas","Philip","Bartholomew","Matthew"],0,"John 11:16"],
+["New Testament","Medium","What was Lydia's occupation?",["Carpenter","Seller of purple","Tentmaker","Weaver"],1,"Acts 16:14"],
+["New Testament","Medium","What occupation did Paul share with Aquila and Priscilla?",["Fisherman","Carpenter","Tentmaker","Merchant"],2,"Acts 18:2-3"],
+["New Testament","Medium","Who was the Roman centurion whose household received the Holy Ghost?",["Julius","Cornelius","Felix","Festus"],1,"Acts 10:1-2, 44-48"],
+["New Testament","Medium","Who replaced Judas among the twelve?",["Barnabas","Matthias","Silas","Stephen"],1,"Acts 1:23-26"],
+["New Testament","Hard","Who fell from the third loft while Paul was preaching?",["Tychicus","Eutychus","Onesimus","Epaphras"],1,"Acts 20:7-12"],
+["New Testament","Hard","Which prophet took Paul's girdle and bound his own hands and feet?",["Agabus","Silas","Philip","Judas"],0,"Acts 21:10-11"],
+["New Testament","Hard","Which ruler heard Paul say, \"Almost thou persuadest me to be a Christian\"?",["Felix","Festus","Agrippa","Pilate"],2,"Acts 26:27-28"],
+["New Testament","Hard","Which high priest commanded Paul to be struck on the mouth?",["Caiaphas","Ananias","Annas","Gamaliel"],1,"Acts 23:1-2"],
+["New Testament","Hard","Which Roman centurion treated Paul kindly on his journey to Rome?",["Cornelius","Julius","Claudius","Felix"],1,"Acts 27:1-3"],
+
+/* PROPHETS */
+["Prophets","Easy","Which prophet was swallowed by a great fish?",["Jonah","Amos","Joel","Nahum"],0,"Jonah 1:17"],
+["Prophets","Easy","Which prophet challenged the prophets of Baal on Mount Carmel?",["Elisha","Elijah","Isaiah","Jeremiah"],1,"1 Kings 18:19-40"],
+["Prophets","Easy","Which prophet interpreted Nebuchadnezzar's dream?",["Ezekiel","Daniel","Jeremiah","Isaiah"],1,"Daniel 2:17-19"],
+["Prophets","Easy","Which prophet saw the valley of dry bones?",["Ezekiel","Amos","Zechariah","Isaiah"],0,"Ezekiel 37:1-14"],
+["Prophets","Easy","Which prophet foretold the ruler would come from Bethlehem?",["Malachi","Micah","Joel","Amos"],1,"Micah 5:2"],
+["Prophets","Medium","Which prophet saw the LORD upon a throne and heard \"Whom shall I send?\"",["Jeremiah","Isaiah","Ezekiel","Daniel"],1,"Isaiah 6:1-8"],
+["Prophets","Medium","Which prophet was commanded to eat a scroll?",["Ezekiel","Daniel","Jeremiah","Zechariah"],0,"Ezekiel 3:1-3"],
+["Prophets","Medium","Which prophet rebuked David after his sin with Bathsheba?",["Elijah","Nathan","Samuel","Gad"],1,"2 Samuel 12:1-7"],
+["Prophets","Medium","Which prophet predicted the Spirit would be poured upon \"all flesh\"?",["Joel","Amos","Habakkuk","Haggai"],0,"Joel 2:28-29"],
+["Prophets","Medium","Which prophet spent a night in a lions' den?",["Ezekiel","Daniel","Jeremiah","Zechariah"],1,"Daniel 6:10-23"],
+["Prophets","Hard","Which prophet was commanded to walk naked and barefoot as a sign?",["Jeremiah","Isaiah","Ezekiel","Hosea"],1,"Isaiah 20:2-4"],
+["Prophets","Hard","Which prophet bought a field while Jerusalem was under siege?",["Jeremiah","Ezekiel","Amos","Zechariah"],0,"Jeremiah 32:6-15"],
+["Prophets","Hard","Which prophet saw a flying roll measuring 20 by 10 cubits?",["Amos","Zechariah","Daniel","Ezekiel"],1,"Zechariah 5:1-2"],
+["Prophets","Hard","Which prophet saw a basket of summer fruit?",["Amos","Hosea","Joel","Micah"],0,"Amos 8:1-2"],
+["Prophets","Hard","Which prophet was commanded to lie on his left side for 390 days and right side for 40 days?",["Isaiah","Jeremiah","Ezekiel","Daniel"],2,"Ezekiel 4:4-6"],
+
+/* KINGS */
+["Kings","Easy","Who was Israel's first king?",["David","Saul","Solomon","Samuel"],1,"1 Samuel 10:1"],
+["Kings","Easy","Which king defeated Goliath?",["Saul","David","Solomon","Hezekiah"],1,"1 Samuel 17:49-51"],
+["Kings","Easy","Which king was famous for wisdom?",["David","Saul","Solomon","Josiah"],2,"1 Kings 3:5-12"],
+["Kings","Easy","Which king built the first temple in Jerusalem?",["David","Solomon","Hezekiah","Josiah"],1,"1 Kings 6:1"],
+["Kings","Easy","Which king asked God for an understanding heart?",["Solomon","Saul","David","Josiah"],0,"1 Kings 3:9-12"],
+["Kings","Medium","Which king became leprous after attempting to burn incense?",["Uzziah","Hezekiah","Manasseh","Jehoshaphat"],0,"2 Chronicles 26:16-21"],
+["Kings","Medium","Which king destroyed the brass serpent?",["Josiah","Hezekiah","Asa","Jehu"],1,"2 Kings 18:4"],
+["Kings","Medium","Which king ordered the priests at Nob to be killed?",["David","Saul","Ahab","Jeroboam"],1,"1 Samuel 22:16-19"],
+["Kings","Medium","Which king was killed by Jehu's arrow?",["Ahab","Joram","Ahaziah","Jehoash"],1,"2 Kings 9:23-24"],
+["Kings","Medium","Which king asked God for wisdom instead of riches?",["David","Solomon","Hezekiah","Josiah"],1,"1 Kings 3:9-12"],
+["Kings","Hard","Which young king was hidden in the house of the LORD for six years while Athaliah ruled?",["Joash","Josiah","Jehoash","Amaziah"],0,"2 Kings 11:2-3"],
+["Kings","Hard","Which king received fifteen additional years of life after praying?",["Hezekiah","Josiah","Uzziah","Manasseh"],0,"2 Kings 20:1-6"],
+["Kings","Hard","Which king's hand became withered when he stretched it toward the altar?",["Ahab","Jeroboam","Rehoboam","Jehu"],1,"1 Kings 13:1-6"],
+["Kings","Hard","Which king consulted the woman at Endor?",["Ahab","Saul","Manasseh","Ahaziah"],1,"1 Samuel 28:7-20"],
+["Kings","Hard","Which king was murdered by his servant Zimri while in Tirzah?",["Elah","Nadab","Baasha","Omri"],0,"1 Kings 16:8-10"],
+
+/* SANCTUARY */
+["Sanctuary","Easy","Why did God tell Moses to make a sanctuary?",["To rule Israel","That He might dwell among them","To store treasures","To honor Moses"],1,"Exodus 25:8"],
+["Sanctuary","Easy","Who was Israel's first high priest?",["Moses","Aaron","Eleazar","Joshua"],1,"Exodus 28:1"],
+["Sanctuary","Easy","What was the innermost compartment of the sanctuary called?",["Court","Holy Place","Most Holy Place","Tent of Meeting"],2,"Exodus 26:33"],
+["Sanctuary","Easy","What was placed inside the Ark of the Covenant?",["Aaron's robe","Tables of testimony","Golden altar","Candlestick"],1,"Exodus 25:16"],
+["Sanctuary","Easy","Who is our great High Priest?",["Aaron","Moses","Jesus Christ","Melchisedec"],2,"Hebrews 4:14"],
+["Sanctuary","Medium","How often did the high priest enter the Most Holy Place?",["Daily","Weekly","Once a year","Every seven years"],2,"Hebrews 9:7"],
+["Sanctuary","Medium","Which furniture held seven lamps?",["Altar of incense","Table of shewbread","Candlestick","Ark"],2,"Exodus 25:31-37"],
+["Sanctuary","Medium","Which furniture was used for burning incense before the veil?",["Brazen altar","Altar of incense","Laver","Table of shewbread"],1,"Exodus 30:6-8"],
+["Sanctuary","Medium","The earthly sanctuary was a pattern/shadow of what?",["Earthly kingdom","Heavenly things","Jerusalem","Sinai"],1,"Hebrews 8:4-5"],
+["Sanctuary","Medium","What happened to the temple veil when Jesus died?",["Disappeared","Became white","Tore from top to bottom","Burned"],2,"Matthew 27:50-51"],
+["Sanctuary","Hard","What period is mentioned in Daniel's sanctuary prophecy?",["1,260 days","1,290 days","2,300 days","2,520 days"],2,"Daniel 8:13-14"],
+["Sanctuary","Hard","According to Daniel 8:14, what would happen after the 2,300 days?",["Jerusalem fall","Sanctuary cleansed","Israel return","Temple destroyed"],1,"Daniel 8:14"],
+["Sanctuary","Hard","Where does Hebrews say Christ entered as our High Priest?",["Earthly temple","Heaven itself","Jerusalem","Mount Sinai"],1,"Hebrews 9:24"],
+["Sanctuary","Hard","What happened to the scapegoat after the high priest laid Israel's sins upon it?",["Sacrificed","Released into city","Sent into wilderness","Burned"],2,"Leviticus 16:20-22"],
+["Sanctuary","Hard","What prophetic period in Daniel 9 is connected with the sanctuary prophecy?",["70 weeks","40 days","1,260 days","42 months"],0,"Daniel 9:24-27"],
+
+/* BIBLE CHARACTERS */
+["Bible Characters","Easy","Who was the first woman?",["Sarah","Eve","Rachel","Rebekah"],1,"Genesis 3:20"],
+["Bible Characters","Easy","Who killed Abel?",["Seth","Cain","Adam","Lamech"],1,"Genesis 4:8"],
+["Bible Characters","Easy","Who was Moses' brother?",["Aaron","Joshua","Caleb","Hur"],0,"Exodus 4:14"],
+["Bible Characters","Easy","Who was David's close friend who protected him from Saul?",["Nathan","Jonathan","Joab","Abner"],1,"1 Samuel 18:1-4"],
+["Bible Characters","Easy","Who was Samuel's mother?",["Hannah","Naomi","Elizabeth","Deborah"],0,"1 Samuel 1:20"],
+["Bible Characters","Medium","Which woman became queen and risked her life to save the Jews?",["Ruth","Esther","Abigail","Vashti"],1,"Esther 4:14-16"],
+["Bible Characters","Medium","Who was Ruth's mother-in-law?",["Hannah","Naomi","Sarah","Leah"],1,"Ruth 1:3-4"],
+["Bible Characters","Medium","Which woman hid Israelite spies in Jericho?",["Rahab","Deborah","Jael","Abigail"],0,"Joshua 2:1-6"],
+["Bible Characters","Medium","Who was the father of John the Baptist?",["Simeon","Zacharias","Joseph","Cleopas"],1,"Luke 1:5,13"],
+["Bible Characters","Medium","Which woman recognized infant Jesus in the temple and spoke about Him?",["Elizabeth","Anna","Martha","Mary Magdalene"],1,"Luke 2:36-38"],
+["Bible Characters","Hard","What was Eutychus doing/where was he when he fell?",["Praying in temple","Sitting in a window at Troas while Paul preached","Traveling to Jerusalem","Sailing to Rome"],1,"Acts 20:7-12"],
+["Bible Characters","Hard","What chapter of Isaiah was the Ethiopian eunuch reading?",["Isaiah 6","Isaiah 40","Isaiah 53","Isaiah 61"],2,"Acts 8:27-35"],
+["Bible Characters","Hard","What was the name of Paul's nephew?",["Marcus","Timothy","Alexander","The Bible does not name him"],3,"Acts 23:16-22"],
+["Bible Characters","Hard","What happened to Paul when a poisonous creature fastened onto his hand at Malta?",["Became sick","Died","He shook it into the fire and suffered no harm","Removed it with a knife"],2,"Acts 28:1-6"],
+["Bible Characters","Hard","What position did the Ethiopian eunuch hold?",["Roman governor","Soldier","Great authority under Candace, queen of Ethiopia","Jewish priest"],2,"Acts 8:27"],
+
+/* SDA BELIEFS */
+["SDA Beliefs","Easy","What day of the week is the biblical Sabbath?",["Friday","Saturday","Sunday","Monday"],1,"Exodus 20:8-11"],
+["SDA Beliefs","Easy","Who created the heavens and the earth?",["Moses","Angels","God","Adam"],2,"Genesis 1:1"],
+["SDA Beliefs","Easy","What is the Bible described as in 2 Timothy 3:16?",["A history book","The word of kings","Given by inspiration of God","A book of laws only"],2,"2 Timothy 3:16"],
+["SDA Beliefs","Easy","What is baptism a symbol of?",["Wealth","Death, burial, and resurrection","Wisdom","Church membership only"],1,"Romans 6:3-4"],
+["SDA Beliefs","Easy","What does Jesus promise to do when He returns?",["Remain on earth secretly","Take His people with Him","Destroy the Bible","Rebuild Jerusalem"],1,"John 14:1-3"],
+["SDA Beliefs","Medium","According to the Bible, what is the condition of the dead?",["They immediately go to heaven","They immediately go to hell","They are unconscious in death","They become angels"],2,"Ecclesiastes 9:5; John 11:11-14"],
+["SDA Beliefs","Medium","What does the Seventh-day Adventist Church teach about the Second Coming of Christ?",["It will be secret","It will be visible and literal","It already happened","Only angels will see it"],1,"Revelation 1:7; Acts 1:9-11"],
+["SDA Beliefs","Medium","Which heavenly sanctuary service is associated with the cleansing of the sanctuary?",["Passover","Day of Atonement","Pentecost","Feast of Tabernacles"],1,"Leviticus 16:29-34; Daniel 8:14"],
+["SDA Beliefs","Medium","What does the Sabbath primarily commemorate according to Genesis?",["The Exodus","Creation","The Flood","Pentecost"],1,"Genesis 2:1-3"],
+["SDA Beliefs","Medium","What does the Bible teach about the human body?",["It has no spiritual importance","It is the temple of the Holy Ghost","It belongs only to the individual","It cannot be changed"],1,"1 Corinthians 6:19-20"],
+["SDA Beliefs","Hard","According to Daniel 8:14, after how many days would the sanctuary be cleansed?",["1,260","1,290","2,300","2,520"],2,"Daniel 8:13-14"],
+["SDA Beliefs","Hard","What prophetic principle is used to interpret the 2,300 days in Daniel's prophecy?",["One hour for one day","One day for one year","One month for one year","One week for one day"],1,"Numbers 14:34; Ezekiel 4:6"],
+["SDA Beliefs","Hard","According to Revelation, what does the remnant church keep and possess?",["The law of Moses only","The commandments of God and the testimony of Jesus","The traditions of men","The laws of Rome"],1,"Revelation 12:17"],
+["SDA Beliefs","Hard","What does Revelation 19:10 identify as \"the testimony of Jesus\"?",["The law","The spirit of prophecy","The gospel only","The Ten Commandments"],1,"Revelation 19:10"],
+["SDA Beliefs","Hard","What event marks the beginning of Christ's heavenly judgment ministry according to the traditional Adventist interpretation of Daniel 8:14?",["The Flood","The 1844 judgment","The Exodus","Pentecost"],1,"Daniel 8:14; Daniel 7:9-13"]
+];
+
+let blueScore=100,redScore=100,blueName="",redName="",blueRep="",redRep="";
+let currentBid=0,currentTeam="blue",winningTeam="",stealingTeam="";
+let roundNumber=1,currentQuestion=null,usedQuestionIndexes=[],friendUsed=false;
+let normalTimerInterval=null,friendTimerInterval=null,stealTimerInterval=null,stealAnswerTimerInterval=null;
+let normalTime=15,friendTime=10,stealTime=10,stealAnswerTime=10;
+
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active")}
+function beginGame(){
+ blueName=document.getElementById("blueName").value.trim();redName=document.getElementById("redName").value.trim();
+ blueRep=document.getElementById("blueRep").value.trim();redRep=document.getElementById("redRep").value.trim();
+ if(!blueName||!redName){alert("Please enter both team names.");return}
+ blueScore=100;redScore=100;roundNumber=1;usedQuestionIndexes=[];selectQuestion();updateCategoryScoreboard();show("categoryScreen");
+}
+function selectQuestion(){
+ if(usedQuestionIndexes.length>=questions.length){usedQuestionIndexes=[]}
+ let available=questions.map((_,i)=>i).filter(i=>!usedQuestionIndexes.includes(i));
+ let i=available[Math.floor(Math.random()*available.length)];
+ usedQuestionIndexes.push(i);currentQuestion=questions[i];
+}
+function updateCategoryScoreboard(){
+ document.getElementById("categoryBlueName").textContent=blueName;document.getElementById("categoryRedName").textContent=redName;
+ document.getElementById("categoryBlueScore").textContent=blueScore;document.getElementById("categoryRedScore").textContent=redScore;
+ document.getElementById("roundLabel").textContent="ROUND "+roundNumber;
+ document.getElementById("categoryTitle").textContent=currentQuestion[0];
+}
+function startBidding(){currentBid=0;currentTeam="blue";updateBidScreen();show("bidding")}
+function updateBidScreen(){
+ document.getElementById("currentBid").textContent=currentBid;
+ document.getElementById("turnText").textContent=(currentTeam==="blue"?blueName:redName)+" — MAKE YOUR BID";
+ document.getElementById("bidCategory").textContent=currentQuestion[0];
+ document.getElementById("bidMessage").textContent="";
+ document.getElementById("blueScore").textContent=blueScore;document.getElementById("redScore").textContent=redScore;
+}
+function raiseBid(){
+ let score=currentTeam==="blue"?blueScore:redScore;
+ if(currentBid+10>score){document.getElementById("bidMessage").textContent="You don't have enough coins to raise that high.";return}
+ currentBid+=10;currentTeam=currentTeam==="blue"?"red":"blue";updateBidScreen();
+}
+function passBid(){
+ if(currentBid===0){document.getElementById("bidMessage").textContent="A team must make a bid before passing.";return}
+ winningTeam=currentTeam==="blue"?"red":"blue";openQuestion();
+}
+function openQuestion(){
+ friendUsed=false;
+ document.getElementById("winnerText").textContent=(winningTeam==="blue"?blueName:redName)+" WINS THE BID — "+currentBid+" COINS";
+ document.getElementById("questionCategory").textContent=currentQuestion[0];
+ document.getElementById("difficultyLabel").textContent=currentQuestion[1].toUpperCase();
+ document.getElementById("questionText").textContent=currentQuestion[2];
+ document.getElementById("stealQuestionText").textContent=currentQuestion[2];
+ for(let i=0;i<4;i++)document.getElementById("choice"+i).textContent=String.fromCharCode(65+i)+". "+currentQuestion[3][i];
+ updateQuestionScores();document.getElementById("normalAnswer").classList.remove("hidden");document.getElementById("choices").classList.add("hidden");
+ show("questionScreen");startNormalTimer();
+}
+function updateQuestionScores(){
+ document.getElementById("qBlueName").textContent=blueName;document.getElementById("qRedName").textContent=redName;
+ document.getElementById("qBlueScore").textContent=blueScore;document.getElementById("qRedScore").textContent=redScore;
+}
+function startNormalTimer(){
+ clearInterval(normalTimerInterval);normalTime=15;document.getElementById("normalTimer").textContent=normalTime;
+ normalTimerInterval=setInterval(()=>{normalTime--;document.getElementById("normalTimer").textContent=normalTime;if(normalTime<=0){clearInterval(normalTimerInterval);wrongAnswer()}},1000);
+}
+function showChoices(){
+ let score=winningTeam==="blue"?blueScore:redScore;if(score<20){alert("This team does not have enough coins.");return}
+ if(winningTeam==="blue")blueScore-=20;else redScore-=20;
+ updateQuestionScores();document.getElementById("choices").classList.remove("hidden");document.getElementById("normalAnswer").classList.add("hidden");
+}
+function selectChoice(choice){choice===currentQuestion[4]?correctAnswer():wrongAnswer()}
+function callFriend(){
+ if(friendUsed){alert("Call a Friend can only be used once.");return}
+ let score=winningTeam==="blue"?blueScore:redScore;if(score<30){alert("This team does not have enough coins.");return}
+ if(winningTeam==="blue")blueScore-=30;else redScore-=30;
+ friendUsed=true;clearInterval(normalTimerInterval);updateQuestionScores();startFriendTimer();
+}
+function startFriendTimer(){
+ friendTime=10;document.getElementById("friendTimer").textContent=friendTime;show("friendScreen");clearInterval(friendTimerInterval);
+ friendTimerInterval=setInterval(()=>{friendTime--;document.getElementById("friendTimer").textContent=friendTime;if(friendTime<=0){clearInterval(friendTimerInterval);returnFromFriend()}},1000);
+}
+function returnFromFriend(){clearInterval(friendTimerInterval);show("questionScreen");startNormalTimer()}
+function correctAnswer(){
+ clearInterval(normalTimerInterval);
+ if(winningTeam==="blue")blueScore+=currentBid;else redScore+=currentBid;
+ showResult("CORRECT!",currentQuestion[3][currentQuestion[4]],"+"+currentBid+" COINS",winningTeam);
+}
+function wrongAnswer(){
+ clearInterval(normalTimerInterval);
+ if(winningTeam==="blue")blueScore-=currentBid;else redScore-=currentBid;
+ beginStealOpportunity();
+}
+function beginStealOpportunity(){
+ stealingTeam=winningTeam==="blue"?"red":"blue";let price=Math.max(0,currentBid-5);
+ document.getElementById("stealTeamText").textContent=(stealingTeam==="blue"?blueName:redName)+" — STEAL OPPORTUNITY";
+ document.getElementById("stealPrice").textContent=price+" COINS";
+ document.getElementById("stealBlueName").textContent=blueName;document.getElementById("stealRedName").textContent=redName;
+ document.getElementById("stealBlueScore").textContent=blueScore;document.getElementById("stealRedScore").textContent=redScore;
+ startStealDecisionTimer();show("stealScreen");
+}
+function startStealDecisionTimer(){
+ clearInterval(stealTimerInterval);stealTime=10;document.getElementById("stealTimer").textContent=stealTime;
+ stealTimerInterval=setInterval(()=>{stealTime--;document.getElementById("stealTimer").textContent=stealTime;if(stealTime<=0){clearInterval(stealTimerInterval);passSteal()}},1000);
+}
+function passSteal(){clearInterval(stealTimerInterval);revealAnswer()}
+function startSteal(){
+ clearInterval(stealTimerInterval);let price=Math.max(0,currentBid-5),score=stealingTeam==="blue"?blueScore:redScore;
+ if(score<price){alert("This team does not have enough coins to attempt the steal.");passSteal();return}
+ stealAnswerTime=10;document.getElementById("stealAnswerTimer").textContent=10;show("stealQuestionScreen");startStealAnswerTimer();
+}
+function startStealAnswerTimer(){
+ clearInterval(stealAnswerTimerInterval);stealAnswerTime=10;
+ stealAnswerTimerInterval=setInterval(()=>{stealAnswerTime--;document.getElementById("stealAnswerTimer").textContent=stealAnswerTime;if(stealAnswerTime<=0){clearInterval(stealAnswerTimerInterval);failedSteal()}},1000);
+}
+function successfulSteal(){
+ clearInterval(stealAnswerTimerInterval);let price=Math.max(0,currentBid-5);
+ if(stealingTeam==="blue")blueScore+=price;else redScore+=price;
+ showResult("STEAL SUCCESSFUL",currentQuestion[3][currentQuestion[4]],"+"+price+" COINS",stealingTeam);
+}
+function failedSteal(){
+ clearInterval(stealAnswerTimerInterval);let price=Math.max(0,currentBid-5);
+ if(stealingTeam==="blue")blueScore-=price;else redScore-=price;
+ showResult("STEAL FAILED",currentQuestion[3][currentQuestion[4]],"−"+price+" COINS",stealingTeam);
+}
+function revealAnswer(){
+ clearInterval(stealTimerInterval);clearInterval(stealAnswerTimerInterval);
+ document.getElementById("resultTitle").textContent="THE CORRECT ANSWER IS";
+ document.getElementById("resultAnswer").textContent=currentQuestion[3][currentQuestion[4]];
+ document.getElementById("resultReference").textContent=currentQuestion[5];
+ document.getElementById("coinChange").textContent="NO COIN CHANGE";
+ document.getElementById("newTotal").textContent="The question was not stolen.";
+ show("resultScreen");
+}
+function showResult(title,answer,coinChange,team){
+ document.getElementById("resultTitle").textContent=title;document.getElementById("resultAnswer").textContent=answer;
+ document.getElementById("resultReference").textContent=currentQuestion[5];document.getElementById("coinChange").textContent=coinChange;
+ let score=team==="blue"?blueScore:redScore,name=team==="blue"?blueName:redName;
+ document.getElementById("newTotal").innerHTML="<strong>"+name+"</strong><br>New Total: "+score+" Coins";show("resultScreen");
+}
+function nextRound(){
+ clearInterval(normalTimerInterval);clearInterval(friendTimerInterval);clearInterval(stealTimerInterval);clearInterval(stealAnswerTimerInterval);
+ roundNumber++;selectQuestion();updateCategoryScoreboard();show("categoryScreen");
+}
+</script>
+</body>
+</html>
