@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Bible Bid</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at center, #18284d 0%, #0b1530 45%, #050b1c 100%);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    .screen {
+      min-height: 100vh;
+      width: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      position: relative;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* GOLD LIGHT */
+    .gold-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(
+        circle,
+        rgba(212, 175, 55, 0.18) 0%,
+        rgba(212, 175, 55, 0.05) 35%,
+        transparent 70%
+      );
+      pointer-events: none;
+    }
+
+    /* HOME */
+    .home-content {
+      text-align: center;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .book-icon {
+      font-size: 65px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 18px rgba(212,175,55,.5));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(45px, 8vw, 100px);
+      letter-spacing: 5px;
+      color: #d4af37;
+      text-shadow:
+        0 0 10px rgba(212,175,55,.35),
+        0 4px 20px rgba(0,0,0,.5);
+    }
+
+    .subtitle {
+      margin-top: 15px;
+      font-size: clamp(14px, 2vw, 22px);
+      letter-spacing: 3px;
+      color: #e7e9ef;
+    }
+
+    .divider {
+      width: 180px;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #d4af37,
+        transparent
+      );
+      margin: 30px auto;
+    }
+
+    .button {
+      border: 1px solid #d4af37;
+      background: linear-gradient(145deg, #d4af37, #a98216);
+      color: #07112b;
+      padding: 15px 42px;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: .25s ease;
+      box-shadow: 0 8px 25px rgba(0,0,0,.35);
+      margin: 7px;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(212,175,55,.25);
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: #d4af37;
+    }
+
+    .version {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #7f8aa8;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    /* RULES */
+    .panel {
+      width: min(900px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 45px;
+      background: rgba(7, 17, 43, .85);
+      border: 1px solid rgba(212,175,55,.35);
+      border-radius: 18px;
+      box-shadow: 0 25px 70px rgba(0,0,0,.4);
+      backdrop-filter: blur(10px);
+      z-index: 2;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      text-align: center;
+      color: #d4af37;
+      font-size: clamp(30px, 5vw, 52px);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #9da8c2;
+      margin-bottom: 35px;
+    }
+
+    .rule {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .rule-icon {
+      font-size: 32px;
+      min-width: 45px;
+      text-align: center;
+    }
+
+    .rule h3 {
+      color: #d4af37;
+      margin-bottom: 5px;
+      font-size: 17px;
+    }
+
+    .rule p {
+      color: #d9deeb;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* SETUP */
+    .teams {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin: 30px 0;
+    }
+
+    .team-card {
+      padding: 25px;
+      border: 1px solid rgba(212,175,55,.25);
+      border-radius: 14px;
+      background: rgba(255,255,255,.03);
+    }
+
+    .team-card h3 {
+      font-family: 'Cinzel', serif;
+      color: #d4af37;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 22px;
+    }
+
+    label {
+      display: block;
+      color: #aeb8d0;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      background: rgba(0,0,0,.25);
+      border: 1px solid rgba(212,175,55,.25);
+      border-radius: 7px;
+      color: white;
+      outline: none;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    input:focus {
+      border-color: #d4af37;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      body {
+        overflow-y: auto;
+      }
+
+      .screen {
+        padding: 20px;
+      }
+
+      .panel {
+        padding: 25px;
+      }
+
+      .teams {
+        grid-template-columns: 1fr;
+      }
+
+      .title {
+        letter-spacing: 2px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HOME SCREEN -->
+  <section id="home" class="screen active">
+    <div class="gold-glow"></div>
+
+    <div class="home-content">
+      <div class="book-icon">📖</div>
+
+      <h1 class="title">THE BIBLE BID</h1>
+
+      <p class="subtitle">
+        HOW MUCH IS YOUR BIBLE KNOWLEDGE WORTH?
+      </p>
+
+      <div class="divider"></div>
+
+      <button class="button" onclick="showScreen('setup')">
+        ▶ START GAME
+      </button>
+
+      <button class="button secondary" onclick="showScreen('rules')">
+        RULES
+      </button>
+    </div>
+
+    <div class="version">
+      THE BIBLE BID • VERSION 0.1
+    </div>
+  </section>
+
+
+  <!-- RULES SCREEN -->
+  <section id="rules" class="screen">
+    <div class="gold-glow"></div>
+
+    <div class="panel">
+
+      <h2 class="section-title">HOW TO PLAY</h2>
+      <p class="section-subtitle">
+        Know the Word. Make your bid. Build your treasure.
+      </p>
+
+      <div class="rule">
+        <div class="rule-icon">🪙</div>
+        <div>
+          <h3>1. Start With 100 Coins</h3>
+          <p>
+            Each team begins the game with 100 Bible Coins.
+          </p>
+        </div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-icon">📖</div>
+        <div>
+          <h3>2. A Question Appears</h3>
+          <p>
+            Each round presents a Bible question with a coin value.
+          </p>
+        </div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-icon">💰</div>
+        <div>
+          <h3>3. Bid For The Question</h3>
+          <p>
+            Both teams secretly choose how many coins they are willing
+            to bid. The highest bidder gets the first chance to answer.
+          </p>
+        </div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-icon">📜</div>
+        <div>
+          <h3>4. Use Your Help Wisely</h3>
+          <p>
+            The winning team may spend coins to use special Bible helps
+            such as Open the Scroll, Light the Lamp, or Search the Scriptures.
+          </p>
+        </div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-icon">🏆</div>
+        <div>
+          <h3>5. Highest Score Wins</h3>
+          <p>
+            After all rounds are complete, the team with the most Bible
+            Coins becomes the champion.
+          </p>
+        </div>
+      </div>
+
+      <div class="center">
+        <button class="button secondary" onclick="showScreen('home')">
+          ← BACK
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- TEAM SETUP -->
+  <section id="setup" class="screen">
+    <div class="gold-glow"></div>
+
+    <div class="panel">
+
+      <h2 class="section-title">TEAM SETUP</h2>
+
+      <p class="section-subtitle">
+        Prepare the two teams for battle.
+      </p>
+
+      <div class="teams">
+
+        <div class="team-card">
+          <h3>🔵 BLUE TEAM</h3>
+
+          <label>TEAM NAME</label>
+          <input id="blueName" type="text" placeholder="Enter team name">
+
+          <label>REPRESENTATIVE</label>
+          <input id="blueRep" type="text" placeholder="Enter representative">
+        </div>
+
+        <div class="team-card">
+          <h3>🔴 RED TEAM</h3>
+
+          <label>TEAM NAME</label>
+          <input id="redName" type="text" placeholder="Enter team name">
+
+          <label>REPRESENTATIVE</label>
+          <input id="redRep" type="text" placeholder="Enter representative">
+        </div>
+
+      </div>
+
+      <div class="center">
+        <button class="button" onclick="startGame()">
+          CONTINUE →
+        </button>
+
+        <button class="button secondary" onclick="showScreen('home')">
+          ← BACK
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <script>
+
+    function showScreen(screenId) {
+
+      const screens = document.querySelectorAll('.screen');
+
+      screens.forEach(screen => {
+        screen.classList.remove('active');
+      });
+
+      document.getElementById(screenId).classList.add('active');
+    }
+
+
+    function startGame() {
+
+      const blueName =
+        document.getElementById('blueName').value.trim();
+
+      const redName =
+        document.getElementById('redName').value.trim();
+
+      if (!blueName || !redName) {
+
+        alert("Please enter both team names.");
+
+        return;
+      }
+
+      alert(
+        "Great! The game engine is coming next.\n\n" +
+        blueName + " vs " + redName
+      );
+    }
+
+  </script>
+
+</body>
+</html>
